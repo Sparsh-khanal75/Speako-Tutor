@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { getLesson } from "@/content/course";
 import { gradeLesson, isAttempt } from "@/lib/grade";
+import { site } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 
 export type FormState = { error?: string; sent?: string; email?: string; name?: string };
@@ -22,7 +23,6 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   if (!name || name.length > 60) return { ...keep, error: "Enter a name of up to 60 characters." };
   if (password.length < 8) return { ...keep, error: "Use a password of at least 8 characters." };
 
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
@@ -53,6 +53,19 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
     };
   }
   redirect("/learn");
+}
+
+/** Sends the learner to Google, which sends them back to /auth/callback. */
+export async function signInWithGoogle(): Promise<FormState> {
+  const supabase = await createClient();
+  if (!supabase) return { error: OFF };
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    // On a shared computer, let people choose the account.
+    options: { redirectTo: `${site}/auth/callback`, queryParams: { prompt: "select_account" } },
+  });
+  if (error) return { error: "Google login didn’t open. Try again, or use your email." };
+  redirect(data.url);
 }
 
 export async function signOut() {

@@ -33,6 +33,14 @@ Open http://localhost:3000. Without any keys the app runs in guest mode.
 4. Copy `.env.example` to `.env.local` and fill in the project URL and publishable key.
 5. Restart the app.
 
+### Google login
+
+The "Continue with Google" button shows up once Google is switched on in Supabase.
+
+1. In the [Google Cloud console](https://console.cloud.google.com/auth/clients), create an OAuth client of type "Web application". Add `https://<your-project>.supabase.co/auth/v1/callback` as an authorised redirect URI.
+2. In Supabase, under Authentication > Sign In / Providers > Google, switch it on and paste the client ID and secret. Keep the secret out of this repository.
+3. In the Google console, under Audience, publish the app. Until then only the test users you list can log in.
+
 ## Where things are
 
 | Path | What it holds |

@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { signIn, signUp, type FormState } from "@/app/actions";
+import { GoogleButton } from "./google-button";
 
 const input = "mt-1 block min-h-12 w-full rounded-xl border border-line bg-paper px-4 text-base";
 
-export function AuthForm({ mode }: { mode: "login" | "signup" }) {
+export function AuthForm({ mode, google }: { mode: "login" | "signup"; google: boolean }) {
   const isNew = mode === "signup";
   const [state, action, pending] = useActionState<FormState, FormData>(isNew ? signUp : signIn, {});
 
@@ -25,6 +26,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   return (
     <>
       <h1 className="text-4xl!">{isNew ? "Create your account" : "Log in"}</h1>
+      {google && <GoogleButton />}
       <form action={action} className="mt-6 space-y-4">
         {isNew && (
           <label className="block font-semibold">
