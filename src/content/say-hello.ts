@@ -1,0 +1,116 @@
+import type { Lesson } from "./types";
+
+export const sayHello: Lesson = {
+  id: "say-hello",
+  title: "Say hello",
+  summary: "Greet people, and choose between tu and vous.",
+  notes: [
+    {
+      title: "Five words to start with",
+      body: [
+        "Say bonjour when you walk into a shop, an office or a lift. Starting without it can sound rude.",
+        "The j in bonjour is the soft sound in the English word “measure”, not ज. The on is a nasal vowel, like the one in हुँ, so don’t pronounce the n.",
+      ],
+      words: [
+        { fr: "bonjour", en: "hello, good day" },
+        { fr: "salut", en: "hi (to friends)" },
+        { fr: "merci", en: "thank you" },
+        { fr: "s’il vous plaît", en: "please (polite)" },
+        { fr: "au revoir", en: "goodbye" },
+      ],
+    },
+    {
+      title: "You already know tu and vous",
+      body: [
+        "English has one “you”. Nepali has several, so this part is easier for you than for most English speakers.",
+        "Tu is close to तिमी: friends, children, people your age. Vous is close to तपाईं: strangers, officials, older people. Vous is also the “you” for any group.",
+        "One difference: most French speakers say tu to their own parents and grandparents, even where Nepali would use तपाईं.",
+      ],
+      words: [
+        { fr: "Comment vas-tu ?", en: "How are you? (तिमी)" },
+        { fr: "Comment allez-vous ?", en: "How are you? (तपाईं)" },
+        { fr: "Je vais bien.", en: "I’m well." },
+      ],
+    },
+  ],
+  exercises: [
+    {
+      id: "bakery",
+      type: "choice",
+      prompt: "You walk into a bakery at 10 in the morning. What do you say first?",
+      options: ["Salut !", "Bonjour !", "Au revoir !", "Merci !"],
+      answer: "Bonjour !",
+      why: "Bonjour works with anyone during the day. Salut is for friends.",
+    },
+    {
+      id: "match-words",
+      type: "match",
+      prompt: "Match each French word with its meaning.",
+      pairs: [
+        ["merci", "thank you"],
+        ["au revoir", "goodbye"],
+        ["salut", "hi (to a friend)"],
+        ["s’il vous plaît", "please"],
+      ],
+      why: "S’il vous plaît literally means “if it pleases you”.",
+    },
+    {
+      id: "friends-grandmother",
+      type: "choice",
+      prompt: "You meet your friend’s grandmother for the first time. Which “you” do you use?",
+      options: ["tu", "vous"],
+      answer: "vous",
+      why: "She is older and you don’t know her, so use vous, as you would use तपाईं.",
+    },
+    {
+      id: "allez-vous",
+      type: "gap",
+      prompt: "Ask an official: “How are you?”",
+      before: "Comment allez-",
+      after: " ?",
+      accept: ["vous"],
+      why: "Allez goes with vous. With a friend it is: Comment vas-tu ?",
+    },
+    {
+      id: "hear-madame",
+      type: "listen",
+      prompt: "What do you hear?",
+      audio: "Bonjour, madame.",
+      options: ["Bonsoir, madame.", "Bonjour, madame.", "Au revoir, madame."],
+      why: "Bonjour is for the day, bonsoir for the evening.",
+    },
+    {
+      id: "fine-thanks",
+      type: "order",
+      prompt: "Answer politely: “I’m well, thank you, and you?”",
+      tiles: ["merci,", "tu", "vais", "Je", "et", "bien,", "vous ?"],
+      answer: ["Je", "vais", "bien,", "merci,", "et", "vous ?"],
+      why: "To be polite, ask back with et vous ? With a friend, say et toi ?",
+    },
+    {
+      id: "own-mother",
+      type: "choice",
+      prompt: "You are speaking French with your own mother. Which “you” is usual?",
+      options: ["tu", "vous"],
+      answer: "tu",
+      why: "This is where French and Nepali differ. Families normally use tu.",
+    },
+    {
+      id: "please",
+      type: "gap",
+      prompt: "Complete the polite “please”.",
+      before: "Un café, s’il vous ",
+      after: ".",
+      accept: ["plaît"],
+      why: "S’il vous plaît is the polite form. With a friend, say s’il te plaît.",
+    },
+    {
+      id: "hear-merci",
+      type: "listen",
+      prompt: "What do you hear?",
+      audio: "Merci, au revoir !",
+      options: ["Merci, bonsoir !", "Salut, au revoir !", "Merci, au revoir !"],
+      why: "A normal way to leave a shop: thank them, then say goodbye.",
+    },
+  ],
+};
