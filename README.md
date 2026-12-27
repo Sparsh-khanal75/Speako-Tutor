@@ -23,7 +23,7 @@ Open http://localhost:3000. Without any keys the app runs in guest mode.
 ## Turn on accounts
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. In the SQL editor, run `supabase/migrations/20261227000000_foundation.sql`.
+2. In the SQL editor, run `supabase/migrations/20261227060320_foundation.sql`.
 3. Under Authentication > URL Configuration, set the site URL to `http://localhost:3000` and add `http://localhost:3000/auth/callback` as a redirect URL. Add your live address too once you deploy.
 4. Copy `.env.example` to `.env.local` and fill in the project URL and publishable key.
 5. Restart the app.
