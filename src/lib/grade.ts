@@ -1,4 +1,5 @@
 import type { Answer, Exercise, Lesson } from "@/content/types";
+import { isDay } from "./progress";
 
 export type Grade = { correct: boolean; accentSlip?: boolean };
 
@@ -31,6 +32,7 @@ export function grade(ex: Exercise, answer: Answer): Grade {
       if (typeof answer !== "string") return { correct: false };
       const given = tidy(answer);
       if (ex.accept.some((a) => tidy(a) === given)) return { correct: true };
+      if (ex.strictAccents) return { correct: false };
       // A missing accent is a spelling slip, not a wrong word.
       const close = ex.accept.some((a) => stripAccents(tidy(a)) === stripAccents(given));
       return close ? { correct: true, accentSlip: true } : { correct: false };
@@ -56,7 +58,13 @@ export function solution(ex: Exercise): string {
 /** Exercise id to the learner's first answer. */
 export type FirstAnswers = Record<string, Answer>;
 
-export type Attempt = { id: string; lessonId: string; answers: FirstAnswers };
+export type Attempt = {
+  id: string;
+  lessonId: string;
+  answers: FirstAnswers;
+  /** The learner's local date, YYYY-MM-DD. Missing on lessons kept before streaks existed. */
+  day?: string;
+};
 
 const UUID = /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const isText = (x: unknown) => typeof x === "string" && x.length <= 200;
@@ -64,11 +72,12 @@ const isText = (x: unknown) => typeof x === "string" && x.length <= 200;
 /** Checks data that came from a browser before it is graded or stored. */
 export function isAttempt(x: unknown): x is Attempt {
   if (typeof x !== "object" || x === null) return false;
-  const { id, lessonId, answers } = x as Record<string, unknown>;
+  const { id, lessonId, answers, day } = x as Record<string, unknown>;
   return (
     typeof id === "string" &&
     UUID.test(id) &&
     isText(lessonId) &&
+    (day === undefined || isDay(day)) &&
     typeof answers === "object" &&
     answers !== null &&
     Object.values(answers).every(

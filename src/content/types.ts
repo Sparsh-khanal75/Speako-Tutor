@@ -15,6 +15,8 @@ export type Exercise = Base &
         after: string;
         /** The first entry is the one shown as the correct answer. */
         accept: string[];
+        /** Set when a missing accent makes a different word, as in ou and où. */
+        strictAccents?: true;
       }
     | { type: "listen"; prompt: string; audio: string; options: string[] }
     | {
@@ -44,9 +46,4 @@ export type Lesson = {
   exercises: Exercise[];
 };
 
-export type Unit = {
-  title: string;
-  summary: string;
-  /** Planned lessons have no id yet. */
-  lessons: { id?: string; title: string; summary: string }[];
-};
+export type Unit = { title: string; summary: string; lessons: Lesson[] };

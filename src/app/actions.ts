@@ -79,6 +79,7 @@ export async function saveAttempt(attempt: unknown): Promise<"saved" | "guest" |
     p_id: attempt.id,
     p_lesson_id: lesson.id,
     p_answers: answers,
+    p_day: attempt.day ?? null,
   });
   if (error) console.error("record_attempt failed:", error.message);
   return error ? "failed" : "saved";

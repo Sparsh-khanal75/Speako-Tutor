@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { saveAttempt } from "@/app/actions";
+import { lessons } from "@/content/course";
 import type { Answer, Lesson, Note } from "@/content/types";
 import { grade, solution, type FirstAnswers, type Grade } from "@/lib/grade";
 import { dropAttempt, keepAttempt } from "@/lib/guest";
+import { attemptXp, localDay } from "@/lib/progress";
 import { say, useFrenchVoice } from "@/lib/speech";
 import { ExerciseInput } from "./exercise-input";
 
@@ -138,7 +140,7 @@ function NoteView({ note, heading }: { note: Note; heading: React.Ref<HTMLHeadin
 
 function Finished({ lesson, answers, again }: { lesson: Lesson; answers: FirstAnswers; again: () => void }) {
   const [status, setStatus] = useState<"saving" | "saved" | "guest" | "failed">("saving");
-  const [attempt] = useState(() => ({ id: crypto.randomUUID(), lessonId: lesson.id, answers }));
+  const [attempt] = useState(() => ({ id: crypto.randomUUID(), lessonId: lesson.id, answers, day: localDay(new Date()) }));
 
   useEffect(() => {
     // Keep a copy first, so a lost connection never loses the lesson.
@@ -153,11 +155,15 @@ function Finished({ lesson, answers, again }: { lesson: Lesson; answers: FirstAn
 
   const missed = lesson.exercises.filter((e) => !grade(e, answers[e.id]).correct);
   const right = lesson.exercises.length - missed.length;
+  const following = lessons[lessons.findIndex((l) => l.id === lesson.id) + 1];
 
   return (
     <main className="wrap max-w-2xl! flex-1 py-12">
       <h1 className="text-4xl">{missed.length ? "Lesson finished" : "Perfect lesson"}</h1>
       <p className="mt-3 text-xl">You got {right} of {lesson.exercises.length} right first time.</p>
+      <p className="mt-4 inline-block rounded-[10px] bg-marigold px-4 py-1 font-display text-2xl font-bold text-[#14213d]">
+        +{attemptXp(right)} XP
+      </p>
       {missed.length > 0 && (
         <>
           <h2 className="mt-8 text-2xl">Worth another look</h2>
@@ -182,7 +188,8 @@ function Finished({ lesson, answers, again }: { lesson: Lesson; answers: FirstAn
         )}
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/learn" className="btn">Back to lessons</Link>
+        {following && <Link href={`/lesson/${following.id}`} className="btn">Next: {following.title}</Link>}
+        <Link href="/learn" className={following ? "tile font-semibold" : "btn"}>All lessons</Link>
         <button type="button" className="tile font-semibold" onClick={again}>Practise again</button>
       </div>
     </main>

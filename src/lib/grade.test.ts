@@ -43,6 +43,7 @@ describe("attempts from the browser", () => {
     {},
     { id: "1", lessonId: "x", answers: {} },
     { id, lessonId: "x", answers: { a: 5 } },
+    { id, lessonId: "x", answers: {}, day: "2026-02-31" },
     { id, lessonId: "x", answers: { a: "z".repeat(201) } },
   ])("rejects %j", (x) => expect(isAttempt(x)).toBe(false));
 });
@@ -60,6 +61,7 @@ describe.each(lessons)("lesson $id", (lesson) => {
     if (ex.type === "listen") expect(ex.options).toContain(ex.audio);
     if ("options" in ex) expect(new Set(ex.options).size).toBe(ex.options.length);
     if (ex.type === "order") {
+      expect(ex.tiles.slice(0, ex.answer.length)).not.toEqual(ex.answer);
       const left = [...ex.tiles];
       for (const t of ex.answer) {
         expect(left).toContain(t);
@@ -76,7 +78,8 @@ describe.each(lessons)("lesson $id", (lesson) => {
   });
 });
 
-it("every open lesson on the course map exists", () => {
-  const ids = units.flatMap((u) => u.lessons.flatMap((l) => l.id ?? []));
-  expect(ids.sort()).toEqual(lessons.map((l) => l.id).sort());
+it("has three units of five lessons with unique ids", () => {
+  const ids = lessons.map((l) => l.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(units.map((u) => u.lessons.length)).toEqual([5, 5, 5]);
 });
