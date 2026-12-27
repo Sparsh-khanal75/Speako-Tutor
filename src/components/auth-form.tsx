@@ -56,6 +56,9 @@ export function AuthForm({ mode, google }: { mode: "login" | "signup"; google: b
           {isNew ? "Log in" : "Create an account"}
         </Link>
       </p>
+      <Link href="/privacy" className="mt-2 inline-flex min-h-12 items-center text-soft underline underline-offset-4">
+        How Speako uses your data
+      </Link>
     </>
   );
 }

@@ -99,11 +99,14 @@ export default function Home() {
         </section>
       </main>
       <footer className="border-t border-hair">
-        <p className="wrap py-8 text-soft">
-          The French voice is computer-made. It uses{" "}
-          <a className="underline underline-offset-4" href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, based on the{" "}
-          <a className="underline underline-offset-4" href="https://datashare.ed.ac.uk/handle/10283/2353">SIWIS recordings</a> (CC BY 4.0).
-        </p>
+        <div className="wrap py-8 text-soft">
+          <p>
+            The French voice is computer-made. It uses{" "}
+            <a className="underline underline-offset-4" href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, based on the{" "}
+            <a className="underline underline-offset-4" href="https://datashare.ed.ac.uk/handle/10283/2353">SIWIS recordings</a> (CC BY 4.0).
+          </p>
+          <Link href="/privacy" className="mt-2 inline-flex min-h-12 items-center underline underline-offset-4">Privacy</Link>
+        </div>
       </footer>
     </>
   );
