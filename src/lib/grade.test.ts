@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { lessons, units } from "@/content/course";
 import type { Answer, Exercise } from "@/content/types";
+import { existsSync, readdirSync } from "node:fs";
+import { recording } from "./speech";
 import { grade, gradeLesson, isAttempt } from "./grade";
 
 const right = (ex: Exercise): Answer => {
@@ -58,7 +60,10 @@ describe.each(lessons)("lesson $id", (lesson) => {
     expect(grade(ex, right(ex)).correct).toBe(true);
     expect(grade(ex, ex.type === "order" || ex.type === "match" ? ["no"] : "no").correct).toBe(false);
     if (ex.type === "choice") expect(ex.options).toContain(ex.answer);
-    if (ex.type === "listen") expect(ex.options).toContain(ex.audio);
+    if (ex.type === "listen") {
+      expect(ex.options).toContain(ex.audio);
+      expect(existsSync(`public${recording(ex.audio)}`), `record public${recording(ex.audio)}`).toBe(true);
+    }
     if ("options" in ex) expect(new Set(ex.options).size).toBe(ex.options.length);
     if (ex.type === "order") {
       expect(ex.tiles.slice(0, ex.answer.length)).not.toEqual(ex.answer);
@@ -76,10 +81,22 @@ describe.each(lessons)("lesson $id", (lesson) => {
     expect(gradeLesson(lesson, all)?.every((r) => r.correct)).toBe(true);
     expect(gradeLesson(lesson, {})).toBeNull();
   });
+  it("leaves out a skipped listening question, but no other", () => {
+    for (const ex of lesson.exercises) {
+      const rest = Object.fromEntries(Object.entries(all).filter(([id]) => id !== ex.id));
+      if (ex.type === "listen") expect(gradeLesson(lesson, rest)).toHaveLength(lesson.exercises.length - 1);
+      else expect(gradeLesson(lesson, rest)).toBeNull();
+    }
+  });
 });
 
 it("has three units of five lessons with unique ids", () => {
   const ids = lessons.map((l) => l.id);
   expect(new Set(ids).size).toBe(ids.length);
   expect(units.map((u) => u.lessons.length)).toEqual([5, 5, 5]);
+});
+
+it("has one recording per listening sentence and no leftovers", () => {
+  const sentences = new Set(lessons.flatMap((l) => l.exercises.flatMap((e) => (e.type === "listen" ? e.audio : []))));
+  expect(readdirSync("public/audio").map((f) => `/audio/${f}`).sort()).toEqual([...sentences].map(recording).sort());
 });

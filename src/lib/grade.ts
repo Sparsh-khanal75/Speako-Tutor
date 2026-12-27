@@ -86,11 +86,14 @@ export function isAttempt(x: unknown): x is Attempt {
   );
 }
 
-/** Marks a whole lesson, or returns null if any exercise has no answer. */
+/** Marks a whole lesson, or returns null if an answer is missing. Listening can be skipped when its recording won't load. */
 export function gradeLesson(lesson: Lesson, answers: FirstAnswers) {
   const rows = [];
   for (const ex of lesson.exercises) {
-    if (!Object.hasOwn(answers, ex.id)) return null;
+    if (!Object.hasOwn(answers, ex.id)) {
+      if (ex.type === "listen") continue;
+      return null;
+    }
     rows.push({
       exercise_id: ex.id,
       answer: answers[ex.id],

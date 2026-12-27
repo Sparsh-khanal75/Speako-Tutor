@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Answer, Exercise } from "@/content/types";
-import { say, useFrenchVoice } from "@/lib/speech";
+import { recording } from "@/lib/speech";
 
 type Of<T extends Exercise["type"]> = Extract<Exercise, { type: T }>;
 type Props<T extends Exercise["type"]> = {
@@ -10,6 +10,8 @@ type Props<T extends Exercise["type"]> = {
   locked: boolean;
   /** Called with null while the answer is incomplete. */
   onChange: (a: Answer | null) => void;
+  /** Moves on without marking the question. */
+  onSkip: () => void;
 };
 
 export function ExerciseInput({ ex, ...rest }: Props<Exercise["type"]>) {
@@ -22,7 +24,7 @@ export function ExerciseInput({ ex, ...rest }: Props<Exercise["type"]>) {
   }
 }
 
-function Options({ options, label, locked, onChange }: Omit<Props<"choice">, "ex"> & { options: string[]; label: string }) {
+function Options({ options, label, locked, onChange }: Omit<Props<"choice">, "ex" | "onSkip"> & { options: string[]; label: string }) {
   const [picked, setPicked] = useState<string>();
   return (
     <div role="group" aria-label={label} className="grid gap-3">
@@ -36,19 +38,35 @@ function Options({ options, label, locked, onChange }: Omit<Props<"choice">, "ex
   );
 }
 
-function Listen({ ex, ...rest }: Props<"listen">) {
-  const hasVoice = useFrenchVoice();
+function Listen({ ex, onSkip, ...rest }: Props<"listen">) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [failed, setFailed] = useState(false);
+
+  function play(rate: number) {
+    const a = audio.current;
+    if (!a) return;
+    a.currentTime = 0;
+    a.playbackRate = rate;
+    // A load error is reported by onError. Pressing play twice quickly also rejects, harmlessly.
+    a.play().catch(() => {});
+  }
+
   return (
     <>
-      {hasVoice ? (
-        <div className="mb-6 flex flex-wrap gap-3">
-          <button type="button" className="btn" onClick={() => say(ex.audio)}>Play</button>
-          <button type="button" className="tile" onClick={() => say(ex.audio, 0.6)}>Play slowly</button>
+      <audio ref={audio} src={recording(ex.audio)} preload="auto" onError={() => setFailed(true)} />
+      {failed ? (
+        <div role="alert" className="mb-6 rounded-[10px] bg-panel px-5 py-4">
+          <p>The recording didn’t load. If you skip this question, it won’t count in your score.</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button type="button" className="tile font-semibold" onClick={() => { setFailed(false); audio.current?.load(); }}>Try again</button>
+            {!rest.locked && <button type="button" className="tile font-semibold" onClick={onSkip}>Skip question</button>}
+          </div>
         </div>
       ) : (
-        <p className="mb-6 rounded-[10px] bg-panel px-4 py-3">
-          This browser has no French voice, so read it instead: <strong lang="fr">{ex.audio}</strong>
-        </p>
+        <div className="mb-6 flex flex-wrap gap-3">
+          <button type="button" className="btn" onClick={() => play(1)}>Play</button>
+          <button type="button" className="tile" onClick={() => play(0.7)}>Play slowly</button>
+        </div>
       )}
       <Options options={ex.options} label={ex.prompt} {...rest} />
     </>

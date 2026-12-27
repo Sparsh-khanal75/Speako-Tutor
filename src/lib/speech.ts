@@ -1,5 +1,15 @@
 import { useSyncExternalStore } from "react";
 
+/** Where the recording of a French sentence lives. Changing the sentence needs a new recording. */
+export const recording = (text: string) =>
+  `/audio/${text
+    .toLowerCase()
+    .replace(/œ/g, "oe")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")}.mp3`;
+
 const synth = () => (typeof window !== "undefined" ? window.speechSynthesis : undefined);
 const frenchVoice = () => synth()?.getVoices().find((v) => v.lang.toLowerCase().startsWith("fr"));
 

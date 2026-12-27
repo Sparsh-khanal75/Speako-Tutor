@@ -35,6 +35,7 @@ Open http://localhost:3000. Without any keys the app runs in guest mode.
 |---|---|
 | `src/content` | Lessons, one file per unit. `course.ts` lists the units |
 | `src/lib/grade.ts` | Marking, used by both the browser and the server |
+| `public/audio` | A recording for each listening question, named after its sentence. `npm test` names any that are missing |
 | `src/lib/progress.ts` | XP and streak rules |
 | `src/components/lesson-player.tsx` | The lesson screen |
 | `src/app/actions.ts` | Sign up, log in and saving results |
@@ -49,6 +50,10 @@ npm test
 npm run typecheck
 npm run lint
 ```
+
+## Credits
+
+The French recordings use a synthetic voice, `ff_siwis` from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). That voice is based on the [SIWIS French speech database](https://datashare.ed.ac.uk/handle/10283/2353) (CC BY 4.0).
 
 ## Next
 

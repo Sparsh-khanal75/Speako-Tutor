@@ -51,6 +51,14 @@ function Run({ lesson, again }: { lesson: Lesson; again: () => void }) {
     setTurn(turn + 1);
   }
 
+  /** For a question that can't be asked. It stays out of the score. */
+  function skip() {
+    setFirst(Object.fromEntries(Object.entries(first).filter(([id]) => id !== ex?.id)));
+    setQueue(queue.slice(1));
+    setAnswer(null);
+    setTurn(turn + 1);
+  }
+
   if (finished) return <Finished lesson={lesson} answers={first} again={again} />;
 
   const reading = note < notes.length;
@@ -80,7 +88,7 @@ function Run({ lesson, again }: { lesson: Lesson; again: () => void }) {
           <main className="wrap max-w-2xl! flex-1 py-8">
             {Object.hasOwn(first, ex.id) && !result && <p className="mb-2 font-semibold text-soft">Let’s try this one again</p>}
             <h1 ref={heading} tabIndex={-1} className="mb-6 text-3xl outline-none">{ex.prompt}</h1>
-            <ExerciseInput key={turn} ex={ex} locked={result !== null} onChange={setAnswer} />
+            <ExerciseInput key={turn} ex={ex} locked={result !== null} onChange={setAnswer} onSkip={skip} />
           </main>
           <Bar tone={result ? (result.correct ? "good" : "bad") : undefined}>
             <div role="status" className="min-w-0 flex-1">
@@ -153,14 +161,16 @@ function Finished({ lesson, answers, again }: { lesson: Lesson; answers: FirstAn
       });
   }, [attempt]);
 
-  const missed = lesson.exercises.filter((e) => !grade(e, answers[e.id]).correct);
-  const right = lesson.exercises.length - missed.length;
+  // Skipped questions have no answer.
+  const asked = lesson.exercises.filter((e) => Object.hasOwn(answers, e.id));
+  const missed = asked.filter((e) => !grade(e, answers[e.id]).correct);
+  const right = asked.length - missed.length;
   const following = lessons[lessons.findIndex((l) => l.id === lesson.id) + 1];
 
   return (
     <main className="wrap max-w-2xl! flex-1 py-12">
       <h1 className="text-4xl">{missed.length ? "Lesson finished" : "Perfect lesson"}</h1>
-      <p className="mt-3 text-xl">You got {right} of {lesson.exercises.length} right first time.</p>
+      <p className="mt-3 text-xl">You got {right} of {asked.length} right first time.</p>
       <p className="mt-4 inline-block rounded-[10px] bg-marigold px-4 py-1 font-display text-2xl font-bold text-[#14213d]">
         +{attemptXp(right)} XP
       </p>
