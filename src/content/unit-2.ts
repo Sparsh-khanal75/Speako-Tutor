@@ -8,8 +8,8 @@ const family: Lesson = {
     {
       title: "My, for one or many",
       body: [
-        "“My” follows the thing you own, not you: mon père, ma mère, mes parents. A man and a woman both say ma mère.",
-        "Frère covers both दाइ and भाइ. To be exact, say mon grand frère (older) or mon petit frère (younger). Sœur works the same way for दिदी and बहिनी.",
+        "“My” follows the thing you own, not you: *mon père*, *ma mère*, *mes parents*. A man and a woman both say *ma mère*.",
+        "*Frère* covers both दाइ and भाइ. To be exact, say *mon grand frère* (older) or *mon petit frère* (younger). *Sœur* works the same way for दिदी and बहिनी.",
       ],
       words: [
         { fr: "mon père", en: "my father" },
@@ -20,7 +20,7 @@ const family: Lesson = {
     },
     {
       title: "Avoir, to have",
-      body: ["French people “have” their age: J’ai vingt ans is word for word “I have twenty years”. Never use être for age."],
+      body: ["French people “have” their age: *J’ai vingt ans* is word for word “I have twenty years”. Never use être for age."],
       words: [
         { fr: "j’ai", en: "I have" },
         { fr: "tu as", en: "you have (तिमी)" },
@@ -50,9 +50,9 @@ const time: Lesson = {
     {
       title: "What time is it?",
       body: [
-        "Always say heures: Il est huit heures.",
-        "Nepali puts सवा, साढे and पौने before the hour. French puts them after: huit heures et quart, huit heures et demie, huit heures moins le quart (7:45).",
-        "Timetables and appointments often use the 24-hour clock: 15 h is quinze heures.",
+        "Always say *heures*: *Il est huit heures.*",
+        "Nepali puts सवा, साढे and पौने before the hour. French puts them after: *huit heures et quart*, *huit heures et demie*, *huit heures moins le quart* (7:45).",
+        "Timetables and appointments often use the 24-hour clock: 15 h is *quinze heures*.",
       ],
       words: [
         { fr: "Quelle heure est-il ?", en: "What time is it?" },
@@ -64,7 +64,7 @@ const time: Lesson = {
     },
     {
       title: "The week",
-      body: ["Days have no capital letter. Lundi means “this Monday”, and le lundi means “every Monday”."],
+      body: ["Days have no capital letter. *Lundi* means “this Monday”, and *le lundi* means “every Monday”."],
       words: [
         { fr: "lundi, mardi, mercredi", en: "Monday, Tuesday, Wednesday" },
         { fr: "jeudi, vendredi", en: "Thursday, Friday" },
@@ -91,7 +91,7 @@ const routine: Lesson = {
     {
       title: "One pattern, thousands of verbs",
       body: [
-        "Most French verbs end in -er and change like travailler, to work.",
+        "Most French verbs end in -er and change like *travailler*, to work.",
         "Four of the six forms sound the same: travaille, travailles, travaille and travaillent. You see the difference in writing, not in speech.",
       ],
       words: [
@@ -106,7 +106,7 @@ const routine: Lesson = {
     {
       title: "Not: ne … pas",
       body: [
-        "“Not” has two parts that wrap the verb: Je ne travaille pas. Before a vowel, ne becomes n’.",
+        "“Not” has two parts that wrap the verb: *Je ne travaille pas.* Before a vowel, ne becomes n’.",
         "In speech many people drop the ne. Keep it in the exam.",
       ],
       words: [
@@ -134,7 +134,7 @@ const food: Lesson = {
   notes: [
     {
       title: "Ordering",
-      body: ["Je voudrais is “I would like”. Je veux, “I want”, can sound abrupt."],
+      body: ["*Je voudrais* is “I would like”. *Je veux*, “I want”, can sound abrupt."],
       words: [
         { fr: "Je voudrais un café, s’il vous plaît.", en: "I’d like a coffee, please." },
         { fr: "Et avec ça ?", en: "Anything else?" },
@@ -144,8 +144,8 @@ const food: Lesson = {
     {
       title: "Some bread, some water",
       body: [
-        "English can leave out “some”. French can’t: Je mange du riz.",
-        "After ne … pas, all of these become de: Je ne mange pas de viande.",
+        "English can leave out “some”. French can’t: *Je mange du riz.*",
+        "After ne … pas, all of these become de: *Je ne mange pas de viande.*",
       ],
       words: [
         { fr: "du riz, du pain", en: "rice, bread (masculine)" },
@@ -173,7 +173,7 @@ const shopping: Lesson = {
   notes: [
     {
       title: "Prices",
-      body: ["In shops, C’est combien ? is all you need. Read the price as euros or dollars, then the cents: douze dollars cinquante."],
+      body: ["In shops, *C’est combien ?* is all you need. Read the price as euros or dollars, then the cents: *douze dollars cinquante*."],
       words: [
         { fr: "C’est combien ?", en: "How much is it?" },
         { fr: "Ça coûte vingt dollars.", en: "It costs twenty dollars." },
@@ -184,8 +184,8 @@ const shopping: Lesson = {
     {
       title: "This one, and what it’s like",
       body: [
-        "“This” has four forms: ce sac, cet ordinateur (masculine before a vowel), cette veste, ces chaussures.",
-        "Colours go after the noun: un sac noir. Petit and grand go before it: un petit sac. Both agree with the noun.",
+        "“This” has four forms: *ce sac*, *cet ordinateur* (masculine before a vowel), *cette veste*, *ces chaussures*.",
+        "Colours go after the noun: *un sac noir*. *Petit* and *grand* go before it: *un petit sac*. Both agree with the noun.",
       ],
       words: [
         { fr: "un sac noir", en: "a black bag" },

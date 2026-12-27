@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { Answer, Exercise } from "@/content/types";
-import { recording } from "@/lib/speech";
+import { recording, SLOW } from "@/lib/speech";
 
 type Of<T extends Exercise["type"]> = Extract<Exercise, { type: T }>;
 type Props<T extends Exercise["type"]> = {
@@ -55,7 +55,7 @@ function Listen({ ex, onSkip, ...rest }: Props<"listen">) {
     <>
       <audio ref={audio} src={recording(ex.audio)} preload="auto" onError={() => setFailed(true)} />
       {failed ? (
-        <div role="alert" className="mb-6 rounded-[10px] bg-panel px-5 py-4">
+        <div role="alert" className="mb-6 rounded-xl bg-panel px-5 py-4">
           <p>The recording didn’t load. If you skip this question, it won’t count in your score.</p>
           <div className="mt-3 flex flex-wrap gap-3">
             <button type="button" className="tile font-semibold" onClick={() => { setFailed(false); audio.current?.load(); }}>Try again</button>
@@ -65,7 +65,7 @@ function Listen({ ex, onSkip, ...rest }: Props<"listen">) {
       ) : (
         <div className="mb-6 flex flex-wrap gap-3">
           <button type="button" className="btn" onClick={() => play(1)}>Play</button>
-          <button type="button" className="tile" onClick={() => play(0.7)}>Play slowly</button>
+          <button type="button" className="tile" onClick={() => play(SLOW)}>Play slowly</button>
         </div>
       )}
       <Options options={ex.options} label={ex.prompt} {...rest} />
@@ -85,7 +85,7 @@ function Gap({ ex, locked, onChange }: Props<"gap">) {
         <input id="gap" aria-label="Missing word" value={value} readOnly={locked} autoFocus maxLength={60}
           autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false}
           onChange={(e) => set(e.target.value)}
-          className="mx-1 w-36 rounded-[10px] border-2 border-line bg-paper px-3 text-center" />
+          className="mx-1 w-36 rounded-xl border border-line bg-paper px-3 text-center" />
         {ex.after}
       </p>
       <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Accented letters">

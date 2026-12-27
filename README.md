@@ -1,12 +1,16 @@
-# Parcours
+# Speako
 
 Learn French through English and Nepali, on the way to the TEF. Made for Nepali speakers with good English who are starting French from zero.
 
 ## What works now
 
-- 15 lessons in three units, with five exercise types: multiple choice, fill the gap, listening, word order and matching
-- XP for each lesson, and a daily streak that follows the learner's own calendar day
-- Missed exercises come back at the end of the lesson
+- 35 short lessons to read, in seven units: 20 that build A1 step by step, then 15 for real situations
+- Touch any French to hear it, at normal or slow speed
+- One colour code for grammar: blue is masculine, red is feminine, yellow is plural, green is verbs and grey is "not"
+- Diagrams instead of long rules: sentence patterns, choices, timelines, clocks, a body and more
+- A short dialogue at the end of every lesson
+- Optional practice with five exercise types. Missed exercises come back at the end
+- XP, and a daily streak that follows the learner's own calendar day
 - Guest mode: lessons need no account, and progress stays in the browser
 - Accounts with email and password. Guest progress moves into the account at the first login
 
@@ -33,11 +37,12 @@ Open http://localhost:3000. Without any keys the app runs in guest mode.
 
 | Path | What it holds |
 |---|---|
-| `src/content` | Lessons, one file per unit. `course.ts` lists the units |
+| `src/content` | Lessons and dialogues. `course.ts` lists the units, and `types.ts` describes every block a lesson can use |
 | `src/lib/grade.ts` | Marking, used by both the browser and the server |
-| `public/audio` | A recording for each listening question, named after its sentence. `npm test` names any that are missing |
+| `public/audio` | A recording of every piece of French you can touch, named after its text. `npm test` names any that are missing |
 | `src/lib/progress.ts` | XP and streak rules |
-| `src/components/lesson-player.tsx` | The lesson screen |
+| `src/components/blocks.tsx`, `pictures.tsx` | Pattern blocks and drawings |
+| `src/components/lesson-player.tsx` | The practice screen |
 | `src/app/actions.ts` | Sign up, log in and saving results |
 | `supabase/migrations` | Tables and access rules |
 
@@ -58,3 +63,5 @@ The French recordings use a synthetic voice, `ff_siwis` from [Kokoro-82M](https:
 ## Next
 
 Flashcards from mistakes, an AI conversation tutor, then TEF practice.
+
+The typeface is [Anek](https://github.com/EkType/Anek) (SIL Open Font License, copy in `src/app/fonts`). It covers French, English and Nepali.

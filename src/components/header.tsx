@@ -2,17 +2,22 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { signOut } from "@/app/actions";
 import { getUser } from "@/lib/user";
+import { KiteMark } from "./kites";
+
+const item = "flex min-h-12 items-center rounded-xl px-3 hover:bg-panel";
 
 export function Header() {
   return (
-    <header className="bg-sky">
+    <header className="border-b border-hair bg-paper">
+      <a href="#main" className="skip">Skip to content</a>
       <div className="wrap flex min-h-16 items-center justify-between gap-4">
-        <Link href="/" className="font-display text-2xl font-bold">
-          Parcours
+        <Link href="/" data-unit="rose" className="flex min-h-12 items-center gap-2 text-2xl font-semibold [font-stretch:118%]">
+          <KiteMark className="h-8 w-7" />
+          Speako
         </Link>
-        <nav className="flex items-center gap-5 font-semibold">
-          <Link href="/learn" className="py-3">Lessons</Link>
-          <Suspense fallback={<span className="w-14" />}>
+        <nav className="-mr-3 flex items-center font-semibold">
+          <Link href="/learn" className={item}>Lessons</Link>
+          <Suspense fallback={<span className="w-20" />}>
             <Account />
           </Suspense>
         </nav>
@@ -23,11 +28,11 @@ export function Header() {
 
 async function Account() {
   const user = await getUser();
-  if (!user) return <Link href="/login" className="py-3">Log in</Link>;
+  if (!user) return <Link href="/login" className={item}>Log in</Link>;
   return (
-    <form action={signOut} className="flex items-center gap-5">
-      <span className="hidden max-w-40 truncate font-normal sm:inline">{user.name}</span>
-      <button className="py-3">Log out</button>
+    <form action={signOut} className="flex items-center">
+      <span className="hidden max-w-40 truncate px-3 font-normal text-soft sm:inline">{user.name}</span>
+      <button className={item}>Log out</button>
     </form>
   );
 }

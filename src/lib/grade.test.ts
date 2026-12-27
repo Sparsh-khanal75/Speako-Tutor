@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { lessons, units } from "@/content/course";
 import type { Answer, Exercise } from "@/content/types";
 import { existsSync, readdirSync } from "node:fs";
+import { spoken } from "@/content/spoken";
+import { stories } from "@/content/stories";
 import { recording } from "./speech";
 import { grade, gradeLesson, isAttempt } from "./grade";
 
@@ -79,7 +81,7 @@ describe.each(lessons)("lesson $id", (lesson) => {
   });
   it("marks a full set and refuses a partial one", () => {
     expect(gradeLesson(lesson, all)?.every((r) => r.correct)).toBe(true);
-    expect(gradeLesson(lesson, {})).toBeNull();
+    expect(gradeLesson(lesson, {})).toEqual([]);
   });
   it("leaves out a skipped listening question, but no other", () => {
     for (const ex of lesson.exercises) {
@@ -90,13 +92,32 @@ describe.each(lessons)("lesson $id", (lesson) => {
   });
 });
 
-it("has three units of five lessons with unique ids", () => {
+it("has seven units of five lessons with unique ids", () => {
   const ids = lessons.map((l) => l.id);
   expect(new Set(ids).size).toBe(ids.length);
-  expect(units.map((u) => u.lessons.length)).toEqual([5, 5, 5]);
+  expect(units.map((u) => u.lessons.length)).toEqual([5, 5, 5, 5, 5, 5, 5]);
 });
 
-it("has one recording per listening sentence and no leftovers", () => {
-  const sentences = new Set(lessons.flatMap((l) => l.exercises.flatMap((e) => (e.type === "listen" ? e.audio : []))));
-  expect(readdirSync("public/audio").map((f) => `/audio/${f}`).sort()).toEqual([...sentences].map(recording).sort());
+it("has a recording for all the French you can touch, and no leftovers", () => {
+  const files = new Set(lessons.flatMap(spoken).map(recording));
+  expect(readdirSync("public/audio").map((f) => `/audio/${f}`).sort()).toEqual([...files].sort());
+});
+
+it("has a story for every lesson, and closes every *star*", () => {
+  expect(Object.keys(stories)).toEqual(lessons.map((l) => l.id));
+  for (const p of lessons.flatMap((l) => l.notes.flatMap((n) => n.body))) expect(p.split("*").length % 2, p).toBe(1);
+});
+
+it("never gives two different pieces of French the same recording", () => {
+  // These pairs sound the same, so one recording serves both.
+  const alike = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^à$/, "a").replace(/^où$/, "ou");
+  const byFile = new Map<string, Set<string>>();
+  for (const t of lessons.flatMap(spoken)) byFile.set(recording(t), (byFile.get(recording(t)) ?? new Set()).add(alike(t)));
+  expect([...byFile].filter(([, texts]) => texts.size > 1)).toEqual([]);
+});
+
+it("closes every colour mark", () => {
+  for (const b of lessons.flatMap((l) => l.notes).flatMap((n) => n.blocks ?? []))
+    for (const text of JSON.stringify(b).match(/"fr":"[^"]*"/g) ?? [])
+      expect(text.replace(/\[[^[\]]+\]/g, ""), text).not.toMatch(/[[\]]/);
 });

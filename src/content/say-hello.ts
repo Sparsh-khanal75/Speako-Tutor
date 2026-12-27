@@ -8,8 +8,8 @@ export const sayHello: Lesson = {
     {
       title: "Five words to start with",
       body: [
-        "Say bonjour when you walk into a shop, an office or a lift. Starting without it can sound rude.",
-        "The j in bonjour is the soft sound in the English word “measure”, not ज. The on is a nasal vowel, like the one in हुँ, so don’t pronounce the n.",
+        "Say *bonjour* when you walk into a shop, an office or a lift. Starting without it can sound rude.",
+        "The j in *bonjour* is the soft sound in the English word “measure”, not ज. The on is a nasal vowel, like the one in हुँ, so don’t pronounce the n.",
       ],
       words: [
         { fr: "bonjour", en: "hello, good day" },
@@ -23,8 +23,8 @@ export const sayHello: Lesson = {
       title: "You already know tu and vous",
       body: [
         "English has one “you”. Nepali has several, so this part is easier for you than for most English speakers.",
-        "Tu is close to तिमी: friends, children, people your age. Vous is close to तपाईं: strangers, officials, older people. Vous is also the “you” for any group.",
-        "One difference: most French speakers say tu to their own parents and grandparents, even where Nepali would use तपाईं.",
+        "*Tu* is close to तिमी: friends, children, people your age. *Vous* is close to तपाईं: strangers, officials, older people. Vous is also the “you” for any group.",
+        "One difference: most French speakers say *tu* to their own parents and grandparents, even where Nepali would use तपाईं.",
       ],
       words: [
         { fr: "Comment vas-tu ?", en: "How are you? (तिमी)" },

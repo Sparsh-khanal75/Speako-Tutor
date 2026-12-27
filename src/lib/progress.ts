@@ -2,18 +2,24 @@ import type { Attempt } from "./grade";
 import { gradeLesson } from "./grade";
 import type { Lesson } from "@/content/types";
 
+/** For the first read of each lesson. */
+export const READING_XP = 10;
+
 export type Best = Record<string, { correct: number; total: number }>;
 
 export type Progress = {
   xp: number;
+  /** Best practice score by lesson. */
   best: Best;
+  /** Lessons marked as read. */
+  read: string[];
   /** Each day with a finished lesson, as YYYY-MM-DD. */
   days: string[];
 };
 
-export const NO_PROGRESS: Progress = { xp: 0, best: {}, days: [] };
+export const NO_PROGRESS: Progress = { xp: 0, best: {}, read: [], days: [] };
 
-/** 10 for finishing, plus 1 for each first-time right answer. get_progress() in SQL uses the same rule. */
+/** For practice: 10 for finishing, plus 1 for each first-time right answer. get_progress() in SQL uses the same rule. */
 export const attemptXp = (correct: number) => 10 + correct;
 
 /** The learner's own calendar day, not the UTC one. */
@@ -55,15 +61,21 @@ export function withKept(
 ): Progress {
   let xp = saved.xp;
   const best = { ...saved.best };
+  const read = new Set(saved.read);
   const days = new Set(saved.days);
   for (const a of kept) {
     const lesson = getLesson(a.lessonId);
     const rows = lesson && gradeLesson(lesson, a.answers);
     if (!rows) continue;
+    if (a.day) days.add(a.day);
+    if (rows.length === 0) {
+      if (!read.has(a.lessonId)) xp += READING_XP;
+      read.add(a.lessonId);
+      continue;
+    }
     const correct = rows.filter((r) => r.correct).length;
     xp += attemptXp(correct);
-    if (a.day) days.add(a.day);
     if (correct >= (best[a.lessonId]?.correct ?? 0)) best[a.lessonId] = { correct, total: rows.length };
   }
-  return { xp, best, days: [...days] };
+  return { xp, best, read: [...read], days: [...days] };
 }

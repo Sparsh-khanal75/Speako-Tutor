@@ -29,7 +29,7 @@ describe("days", () => {
 it("adds browser-only lessons to saved progress", () => {
   const lesson = lessons[0];
   const answers = Object.fromEntries(lesson.exercises.map((e) => [e.id, "wrong"]));
-  const saved = { xp: 19, best: { [lesson.id]: { correct: 9, total: 9 } }, days: ["2026-12-26"] };
+  const saved = { xp: 19, best: { [lesson.id]: { correct: 9, total: 9 } }, read: [], days: ["2026-12-26"] };
   const kept = [{ id: "x", lessonId: lesson.id, answers, day: "2026-12-27" }];
   expect(withKept(saved, kept, getLesson)).toEqual({ ...saved, xp: 29, days: ["2026-12-26", "2026-12-27"] });
   expect(withKept(NO_PROGRESS, [{ ...kept[0], lessonId: "gone" }], getLesson)).toEqual(NO_PROGRESS);
@@ -39,4 +39,13 @@ it("treats a missing accent as wrong when it changes the word", () => {
   const ou: Exercise = { id: "o", type: "gap", prompt: "", before: "", after: "", accept: ["où"], strictAccents: true, why: "" };
   expect(grade(ou, "ou").correct).toBe(false);
   expect(grade(ou, "Où")).toEqual({ correct: true });
+});
+
+it("gives reading XP once per lesson, and leaves practice scores alone", () => {
+  const read = (id: string, lessonId: string, day: string) => ({ id, lessonId, answers: {}, day });
+  const saved = { xp: 10, best: {}, read: ["say-hello"], days: ["2026-12-26"] };
+  const kept = [read("a", "say-hello", "2026-12-27"), read("b", "numbers", "2026-12-27"), read("c", "numbers", "2026-12-28")];
+  expect(withKept(saved, kept, getLesson)).toEqual({
+    xp: 20, best: {}, read: ["say-hello", "numbers"], days: ["2026-12-26", "2026-12-27", "2026-12-28"],
+  });
 });

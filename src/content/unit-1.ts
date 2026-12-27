@@ -9,8 +9,8 @@ const introduceYourself: Lesson = {
     {
       title: "Your name",
       body: [
-        "Je m’appelle means “I call myself”. It is the normal way to give your name.",
-        "To ask politely, say Comment vous appelez-vous ? With someone your age, say Tu t’appelles comment ?",
+        "*Je m’appelle* means “I call myself”. It is the normal way to give your name.",
+        "To ask politely, say *Comment vous appelez-vous ?* With someone your age, say *Tu t’appelles comment ?*",
       ],
       words: [
         { fr: "Je m’appelle Asha.", en: "My name is Asha." },
@@ -20,8 +20,8 @@ const introduceYourself: Lesson = {
     {
       title: "Être, to be",
       body: [
-        "Être is the most useful verb in French. The s at the end of suis and es is silent.",
-        "Jobs take no “a”: Je suis étudiant, not Je suis un étudiant. A woman says étudiante, much as Nepali has राम्रो and राम्री.",
+        "*Être* is the most useful verb in French. The s at the end of suis and es is silent.",
+        "Jobs take no “a”: *Je suis étudiant*, not “Je suis un étudiant”. A woman says *étudiante*, much as Nepali has राम्रो and राम्री.",
       ],
       words: [
         { fr: "je suis", en: "I am" },
@@ -51,7 +51,7 @@ const numbers: Lesson = {
   notes: [
     {
       title: "Zero to twenty",
-      body: ["After sixteen, French simply adds: dix-sept is ten-seven, dix-huit is ten-eight, dix-neuf is ten-nine."],
+      body: ["After sixteen, French simply adds: *dix-sept* is ten-seven, *dix-huit* is ten-eight, *dix-neuf* is ten-nine."],
       words: [
         { fr: "un, deux, trois, quatre, cinq", en: "1, 2, 3, 4, 5" },
         { fr: "six, sept, huit, neuf, dix", en: "6, 7, 8, 9, 10" },
@@ -63,7 +63,7 @@ const numbers: Lesson = {
       title: "The strange part: 70, 80, 90",
       body: [
         "From 70, French does sums. 70 is sixty-ten, 80 is four twenties, and 90 is four twenties and ten.",
-        "Both France and Canada use these. In France, phone numbers are read in pairs, so 78 is heard as one number: soixante-dix-huit.",
+        "Both France and Canada use these. In France, phone numbers are read in pairs, so 78 is heard as one number: *soixante-dix-huit*.",
       ],
       words: [
         { fr: "trente, quarante, cinquante, soixante", en: "30, 40, 50, 60" },
@@ -93,8 +93,8 @@ const whereFrom: Lesson = {
     {
       title: "Countries have a gender",
       body: [
-        "Most countries ending in e are feminine: la France, l’Inde. Most others are masculine: le Népal, le Canada.",
-        "That decides the small word for “in” and “from”. Masculine: au Népal, du Népal. Feminine: en France, de France.",
+        "Most countries ending in e are feminine: *la France*, *l’Inde*. Most others are masculine: *le Népal*, *le Canada*.",
+        "That decides the small word for “in” and “from”. Masculine: *au Népal*, *du Népal*. Feminine: *en France*, *de France*.",
       ],
       words: [
         { fr: "Je viens du Népal.", en: "I come from Nepal." },
@@ -105,8 +105,8 @@ const whereFrom: Lesson = {
     {
       title: "Nationality and language",
       body: [
-        "A man is népalais, a woman is népalaise. You hear the s only in népalaise.",
-        "The language is le népali. Languages, and nationalities used as adjectives, have no capital letter.",
+        "A man is *népalais*, a woman is *népalaise*. You hear the s only in *népalaise*.",
+        "The language is *le népali*. Languages, and nationalities used as adjectives, have no capital letter.",
       ],
       words: [
         { fr: "Je suis népalais. / Je suis népalaise.", en: "I am Nepali. (man / woman)" },
@@ -134,8 +134,8 @@ const askQuestion: Lesson = {
     {
       title: "Same question, three styles",
       body: [
-        "Casual: raise your voice at the end. Neutral: put est-ce que in front. Formal: swap the verb and vous.",
-        "Est-ce que works a little like के at the start of a Nepali question. It is always safe, in speech and in the TEF.",
+        "Casual: raise your voice at the end. Neutral: put *est-ce que* in front. Formal: swap the verb and vous.",
+        "*Est-ce que* works a little like के at the start of a Nepali question. It is always safe, in speech and in the TEF.",
       ],
       words: [
         { fr: "Tu parles anglais ?", en: "Do you speak English? (casual)" },
@@ -145,7 +145,7 @@ const askQuestion: Lesson = {
     },
     {
       title: "Question words",
-      body: ["Put the question word before est-ce que: Où est-ce que vous habitez ?"],
+      body: ["Put the question word before est-ce que: *Où est-ce que vous habitez ?*"],
       words: [
         { fr: "où", en: "where" },
         { fr: "quand", en: "when" },

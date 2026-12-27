@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { isAttempt, type Attempt } from "./grade";
 
 /** Finished lessons not yet saved to an account, kept in this browser. */
+// The app's old name. Changing it would lose progress people already have.
 const KEY = "parcours.attempts";
 const EMPTY: Attempt[] = [];
 const listeners = new Set<() => void>();

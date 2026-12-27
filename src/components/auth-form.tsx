@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { signIn, signUp, type FormState } from "@/app/actions";
 
-const input = "mt-1 block min-h-12 w-full rounded-[10px] border-2 border-line bg-paper px-4 text-base";
+const input = "mt-1 block min-h-12 w-full rounded-xl border border-line bg-paper px-4 text-base";
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const isNew = mode === "signup";
@@ -13,7 +13,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   if (state.sent) {
     return (
       <div role="status">
-        <h1 className="text-4xl">Check your email</h1>
+        <h1 className="text-4xl!">Check your email</h1>
         <p className="mt-4">
           We sent a link to <strong>{state.sent}</strong>. Open it in this browser to finish. If you
           already have an account, <Link href="/login" className="underline">log in</Link> instead.
@@ -24,7 +24,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   return (
     <>
-      <h1 className="text-4xl">{isNew ? "Create your account" : "Log in"}</h1>
+      <h1 className="text-4xl!">{isNew ? "Create your account" : "Log in"}</h1>
       <form action={action} className="mt-6 space-y-4">
         {isNew && (
           <label className="block font-semibold">
@@ -43,7 +43,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             aria-describedby={isNew ? "pw-hint" : undefined} />
         </label>
         {isNew && <p id="pw-hint" className="text-soft">At least 8 characters.</p>}
-        {state.error && <p role="alert" className="rounded-[10px] bg-bad-bg px-4 py-3 text-bad">{state.error}</p>}
+        {state.error && <p role="alert" className="rounded-xl bg-bad-bg px-4 py-3 text-bad">{state.error}</p>}
         <button className="btn w-full" disabled={pending}>
           {pending ? "One moment…" : isNew ? "Create account" : "Log in"}
         </button>

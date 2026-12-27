@@ -11,7 +11,7 @@ export default function LearnPage() {
   return (
     <>
       <Header />
-      <main className="wrap max-w-3xl! flex-1 py-10">
+      <main id="main" className="wrap flex-1 pt-10 pb-24 sm:pt-14">
         <Suspense fallback={<CourseMap saved={NO_PROGRESS} signedIn={null} />}>
           <Progress />
         </Suspense>

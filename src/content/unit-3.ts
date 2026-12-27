@@ -7,7 +7,7 @@ const directions: Lesson = {
   notes: [
     {
       title: "Left, right, straight on",
-      body: ["Listen for the t: à droite is “on the right”, but tout droit is “straight on”, with a silent t at the end."],
+      body: ["Listen for the t: *à droite* is “on the right”, but *tout droit* is “straight on”, with a silent t at the end."],
       words: [
         { fr: "à gauche", en: "on the left" },
         { fr: "à droite", en: "on the right" },
@@ -18,7 +18,7 @@ const directions: Lesson = {
     },
     {
       title: "Aller, to go",
-      body: ["À + le becomes au: Je vais au marché. À la and à l’ stay as they are: à la gare, à l’hôpital."],
+      body: ["À + le becomes au: *Je vais au marché.* À la and à l’ stay as they are: *à la gare*, *à l’hôpital*."],
       words: [
         { fr: "je vais", en: "I go" },
         { fr: "tu vas", en: "you go (तिमी)" },
@@ -47,7 +47,7 @@ const flat: Lesson = {
   notes: [
     {
       title: "Reading an advert",
-      body: ["Il y a means both “there is” and “there are”. It never changes."],
+      body: ["*Il y a* means both “there is” and “there are”. It never changes."],
       words: [
         { fr: "un appartement meublé", en: "a furnished flat" },
         { fr: "une chambre", en: "a bedroom" },
@@ -60,7 +60,7 @@ const flat: Lesson = {
       title: "Asking about it",
       body: [
         "One TEF speaking task is a phone call: you see an advert and ask questions about it. These questions work for many adverts.",
-        "“Which” or “what” before a noun is quel, and it agrees: quel loyer, quelle adresse.",
+        "“Which” or “what” before a noun is quel, and it agrees: *quel loyer*, *quelle adresse*.",
       ],
       words: [
         { fr: "Je vous appelle au sujet de l’annonce.", en: "I’m calling about the advert." },
@@ -88,7 +88,7 @@ const appointment: Lesson = {
   notes: [
     {
       title: "On the phone",
-      body: ["Allô is only for answering or checking the line. To greet someone, still say bonjour."],
+      body: ["*Allô* is only for answering or checking the line. To greet someone, still say *bonjour*."],
       words: [
         { fr: "Je voudrais prendre rendez-vous.", en: "I’d like to make an appointment." },
         { fr: "Vous êtes libre mardi ?", en: "Are you free on Tuesday?" },
@@ -99,8 +99,8 @@ const appointment: Lesson = {
     {
       title: "Can, and dates",
       body: [
-        "Pouvoir, “can”, is followed by a verb in its basic form: Je peux venir.",
-        "Dates use le and a plain number: le 3 mai. Only the first is different: le premier mai.",
+        "*Pouvoir*, “can”, is followed by a verb in its basic form: *Je peux venir.*",
+        "Dates use le and a plain number: *le trois mai*. Only the first is different: *le premier mai*.",
       ],
       words: [
         { fr: "je peux, tu peux", en: "I can, you can" },
@@ -129,8 +129,8 @@ const yesterday: Lesson = {
     {
       title: "Have + done",
       body: [
-        "The everyday past has two parts: avoir, then a past form. J’ai travaillé means both “I worked” and “I have worked”.",
-        "For -er verbs, change -er to -é. The accent matters: je mange is “I eat”, j’ai mangé is “I ate”.",
+        "The everyday past has two parts: avoir, then a past form. *J’ai travaillé* means both “I worked” and “I have worked”.",
+        "For -er verbs, change -er to -é. The accent matters: *je mange* is “I eat”, *j’ai mangé* is “I ate”.",
       ],
       words: [
         { fr: "J’ai travaillé hier.", en: "I worked yesterday." },
@@ -144,7 +144,7 @@ const yesterday: Lesson = {
       title: "Went, came, left: use être",
       body: [
         "A small group of verbs, mostly about coming and going, uses être. The past form then agrees with the person.",
-        "For “not”, wrap the first part: Je n’ai pas travaillé.",
+        "For “not”, wrap the first part: *Je n’ai pas travaillé.*",
       ],
       words: [
         { fr: "Je suis allé. / Je suis allée.", en: "I went. (man / woman)" },
@@ -172,8 +172,8 @@ const plans: Lesson = {
     {
       title: "Going to",
       body: [
-        "This works just as in English: je vais + a verb in its basic form. Je vais étudier is “I’m going to study”.",
-        "For “not”, wrap vais: Je ne vais pas travailler.",
+        "This works just as in English: *je vais* + a verb in its basic form. *Je vais étudier* is “I’m going to study”.",
+        "For “not”, wrap vais: *Je ne vais pas travailler.*",
       ],
       words: [
         { fr: "demain", en: "tomorrow" },
@@ -185,8 +185,8 @@ const plans: Lesson = {
     {
       title: "A false friend for exam day",
       body: [
-        "Passer un examen means to take an exam, not to pass it. To pass is réussir.",
-        "Give your reasons with parce que (because) and pour (in order to).",
+        "*Passer un examen* means to take an exam, not to pass it. To pass is *réussir*.",
+        "Give your reasons with *parce que* (because) and *pour* (in order to).",
       ],
       words: [
         { fr: "Je vais passer le TEF.", en: "I’m going to take the TEF." },
