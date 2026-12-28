@@ -238,10 +238,10 @@ type Fit = { stack: string | false; below: boolean };
 
 /** A row of a table: its forms in columns, then the English. */
 function Forms({ row, heads, fit }: { row: Word & { cells: string[] }; heads: { text: string; tone?: Tone; label?: boolean }[]; fit: Fit }) {
-  // Each sound goes under its own word when there is one for every word.
+  // Each sound goes under its own word. An adjective has two: its plurals sound like its singulars.
   const spoken = row.cells.flatMap((c, i) => (heads[i].label || c === "–" ? [] : [i]));
   const parts = spoken.length === 1 ? [row.sound] : (row.sound?.split(", ") ?? []);
-  const paired = parts.length === spoken.length;
+  const paired = parts.length === spoken.length || (parts.length === 2 && spoken.length === 4);
   return (
     <button type="button" className="row say items-center px-4!" {...useSay(row.fr)}>
       <span className={`grid min-w-0 flex-1 items-baseline gap-x-4 ${fit.below ? "" : "sm:grid-cols-[minmax(0,1fr)_12.5rem]"}`}>
