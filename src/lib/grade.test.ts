@@ -4,7 +4,7 @@ import type { Answer, Exercise } from "@/content/types";
 import { existsSync, readdirSync } from "node:fs";
 import { spoken } from "@/content/spoken";
 import { stories } from "@/content/stories";
-import { recording } from "./speech";
+import { recording } from "./recording";
 import { grade, gradeLesson, isAttempt } from "./grade";
 
 const right = (ex: Exercise): Answer => {
@@ -103,14 +103,38 @@ it("has a recording for all the French you can touch, and no leftovers", () => {
   expect(readdirSync("public/audio").map((f) => `/audio/${f}`).sort()).toEqual([...files].sort());
 });
 
-it("has a story for every lesson, and closes every *star*", () => {
+it("has a story for every lesson", () => {
   expect(Object.keys(stories)).toEqual(lessons.map((l) => l.id));
-  for (const p of lessons.flatMap((l) => l.notes.flatMap((n) => n.body))) expect(p.split("*").length % 2, p).toBe(1);
+});
+
+it("closes every *star*", () => {
+  for (const text of JSON.stringify(lessons.map((l) => l.notes)).match(/"(?:[^"\\]|\\.)*"/g) ?? [])
+    expect(text.split("*").length % 2, text).toBe(1);
+});
+
+it.each(lessons)("$id is a full lesson with nothing said twice in one place", ({ notes }) => {
+  expect(notes.length).toBeGreaterThanOrEqual(10);
+  expect(notes.slice(-2).flatMap((n) => n.blocks ?? []).map((b) => b.type)).toEqual(["mistakes", "check"]);
+  const lists = [notes.map((n) => n.title), ...notes.map((n) => n.body)];
+  for (const b of notes.flatMap((n) => n.blocks ?? [])) {
+    if (b.type === "words") lists.push(b.words.map((w) => w.fr));
+    if (b.type === "table") {
+      lists.push(b.rows.map((r) => r.fr));
+      for (const r of b.rows) expect(r.cells, r.fr).toHaveLength(b.heads.length);
+    }
+    if (b.type === "terms") lists.push(b.terms.map((t) => t.term));
+    if (b.type === "steps") lists.push(b.steps);
+    if (b.type === "check") lists.push(b.items.map((i) => i.question));
+    if (b.type === "mistakes") lists.push(b.items.map((i) => i.wrong));
+    if (b.type === "line") lists.push(b.points.map((p) => p.fr));
+    if (b.type === "cards") lists.push(b.cards.map((c) => c.fr));
+  }
+  for (const l of lists) expect(l.filter((x, i) => l.indexOf(x) !== i)).toEqual([]);
 });
 
 it("never gives two different pieces of French the same recording", () => {
   // These pairs sound the same, so one recording serves both.
-  const alike = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^à$/, "a").replace(/^où$/, "ou");
+  const alike = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^à$/, "a").replace(/^où$/, "ou").replace(/^là$/, "la");
   const byFile = new Map<string, Set<string>>();
   for (const t of lessons.flatMap(spoken)) byFile.set(recording(t), (byFile.get(recording(t)) ?? new Set()).add(alike(t)));
   expect([...byFile].filter(([, texts]) => texts.size > 1)).toEqual([]);

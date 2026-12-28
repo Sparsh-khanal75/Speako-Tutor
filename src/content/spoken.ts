@@ -1,11 +1,6 @@
+import { plain, splitFrench } from "./marks";
 import { stories } from "./stories";
 import type { Block, Lesson } from "./types";
-
-/** Splits "Say *bonjour* first" into text and French. Odd entries are French. */
-export const splitFrench = (text: string) => text.split("*");
-
-/** The words to say, without the marks used for colour and joined sounds. */
-export const plain = (fr: string) => fr.replace(/[[\]]/g, "").replace(/‿/g, " ").replace(/ \| /g, " ");
 
 const starred = (text: string) => splitFrench(text).filter((_, i) => i % 2 === 1);
 
@@ -18,6 +13,13 @@ const inBlock = (b: Block): string[] => {
     case "line": return b.points.map((w) => w.fr);
     case "pictures": return b.items.map((w) => w.fr);
     case "body": return b.parts.map((w) => w.fr);
+    case "words": return b.words.map((w) => w.fr);
+    case "table": return b.rows.map((r) => r.fr);
+    case "terms": return b.terms.flatMap((t) => starred(t.meaning));
+    case "mistakes": return b.items.flatMap((i) => [i.fr, ...starred(i.why)]);
+    case "check": return b.items.flatMap((i) => starred(i.answer));
+    case "steps": return b.steps.flatMap(starred);
+    case "text":
     case "tip": return starred(b.text);
   }
 };

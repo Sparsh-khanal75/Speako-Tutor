@@ -9,6 +9,7 @@ import { Sentence, StoryView, VoiceControls, Words } from "@/components/french";
 import { Header } from "@/components/header";
 import { KiteMark } from "@/components/kites";
 import { getLesson, lessons, units } from "@/content/course";
+import { storySounds, withSounds } from "@/content/sounds";
 import { stories } from "@/content/stories";
 
 export const generateStaticParams = () => lessons.map(({ id }) => ({ id }));
@@ -26,8 +27,9 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
   const next = lessons[lessons.indexOf(lesson) + 1];
   const story = stories[lesson.id];
 
+  const notes = lesson.notes.map(withSounds);
   const parts = [
-    ...lesson.notes.map((n, i) => ({ id: `part-${i + 1}`, title: n.title })),
+    ...notes.map((n, i) => ({ id: `part-${i + 1}`, title: n.title })),
     { id: "read", title: `Read: ${story.title}` },
   ];
 
@@ -59,9 +61,19 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
           <article className="min-w-0">
             <div className="mt-8 lg:mt-12">
               <p className="text-lg text-pretty">Touch any <span className="french">underlined French</span> or any line with a speaker to hear it. The colours always mean the same thing.</p>
+              <p className="sound mt-3! text-base!">The grey line under the French shows how it sounds. Say ⁿ through your nose, not as an n. Zh is the s in “measure”. For ü, say “ee” with round lips, and for eu, say “ay” with round lips.</p>
               <div className="mt-4 lg:hidden"><ColourKey /></div>
+              <details className="frame group mt-6 lg:hidden">
+                <summary className="flex min-h-14 cursor-pointer items-center justify-between px-5 font-semibold">
+                  In this lesson: {parts.length} parts
+                  <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-soft group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </summary>
+                <ol className="divide-y divide-hair border-t border-hair">
+                  {parts.map((p) => <li key={p.id}><a href={`#${p.id}`} className="flex min-h-12 items-center px-5 py-2 leading-snug">{p.title}</a></li>)}
+                </ol>
+              </details>
             </div>
-            {lesson.notes.map((note, i) => (
+            {notes.map((note, i) => (
               <section key={note.title} id={parts[i].id} className="mt-16">
                 <h2>{note.title}</h2>
                 {note.body.map((p) => (
@@ -73,7 +85,7 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
             ))}
             <section id="read" className="mt-16">
               <h2>Read: {story.title}</h2>
-              <StoryView story={story} />
+              <StoryView story={storySounds(story)} />
             </section>
             <FinishReading lessonId={lesson.id} questions={lesson.exercises.length} next={next && { id: next.id, title: next.title }} />
             <p className="mt-6"><Link href="/learn" className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4">Back to all lessons</Link></p>

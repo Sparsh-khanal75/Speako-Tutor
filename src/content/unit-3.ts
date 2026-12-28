@@ -1,34 +1,15 @@
 import type { Lesson } from "./types";
+import directionsNotes from "./notes/directions";
+import findAFlatNotes from "./notes/find-a-flat";
+import appointmentNotes from "./notes/appointment";
+import yesterdayNotes from "./notes/yesterday";
+import plansNotes from "./notes/plans";
 
 const directions: Lesson = {
   id: "directions",
   title: "Find your way",
   summary: "Ask for directions and follow them.",
-  notes: [
-    {
-      title: "Left, right, straight on",
-      body: ["Listen for the t: *à droite* is “on the right”, but *tout droit* is “straight on”, with a silent t at the end."],
-      words: [
-        { fr: "à gauche", en: "on the left" },
-        { fr: "à droite", en: "on the right" },
-        { fr: "tout droit", en: "straight on" },
-        { fr: "près de, loin de", en: "near, far from" },
-        { fr: "Tournez à gauche.", en: "Turn left." },
-      ],
-    },
-    {
-      title: "Aller, to go",
-      body: ["À + le becomes au: *Je vais au marché.* À la and à l’ stay as they are: *à la gare*, *à l’hôpital*."],
-      words: [
-        { fr: "je vais", en: "I go" },
-        { fr: "tu vas", en: "you go (तिमी)" },
-        { fr: "il va / elle va", en: "he goes / she goes" },
-        { fr: "nous allons", en: "we go" },
-        { fr: "vous allez", en: "you go (तपाईं)" },
-        { fr: "ils vont / elles vont", en: "they go" },
-      ],
-    },
-  ],
+  notes: directionsNotes,
   exercises: [
     { id: "match-dir", type: "match", prompt: "Match the directions.", pairs: [["à gauche", "on the left"], ["à droite", "on the right"], ["tout droit", "straight on"], ["près d’ici", "near here"]], why: "Droite with an e is “right”. Droit is “straight”." },
     { id: "where-station", type: "order", prompt: "Ask politely: “Excuse me, where is the station?”", tiles: ["est", "Excusez-moi,", "gare ?", "où", "la", "va"], answer: ["Excusez-moi,", "où", "est", "la", "gare ?"], why: "Start with Excusez-moi or Pardon before asking a stranger." },
@@ -44,32 +25,7 @@ const flat: Lesson = {
   id: "find-a-flat",
   title: "Rent a flat",
   summary: "Read an advert and ask about it, as in the TEF.",
-  notes: [
-    {
-      title: "Reading an advert",
-      body: ["*Il y a* means both “there is” and “there are”. It never changes."],
-      words: [
-        { fr: "un appartement meublé", en: "a furnished flat" },
-        { fr: "une chambre", en: "a bedroom" },
-        { fr: "une cuisine", en: "a kitchen" },
-        { fr: "le loyer", en: "the rent" },
-        { fr: "Il y a deux chambres.", en: "There are two bedrooms." },
-      ],
-    },
-    {
-      title: "Asking about it",
-      body: [
-        "One TEF speaking task is a phone call: you see an advert and ask questions about it. These questions work for many adverts.",
-        "“Which” or “what” before a noun is quel, and it agrees: *quel loyer*, *quelle adresse*.",
-      ],
-      words: [
-        { fr: "Je vous appelle au sujet de l’annonce.", en: "I’m calling about the advert." },
-        { fr: "Est-ce que l’appartement est encore disponible ?", en: "Is the flat still available?" },
-        { fr: "Quel est le loyer ?", en: "What is the rent?" },
-        { fr: "Est-ce que le chauffage est compris ?", en: "Is heating included?" },
-      ],
-    },
-  ],
+  notes: findAFlatNotes,
   exercises: [
     { id: "match-flat", type: "match", prompt: "Match the words from an advert.", pairs: [["le loyer", "the rent"], ["une chambre", "a bedroom"], ["meublé", "furnished"], ["le chauffage", "heating"]], why: "Chambre looks like “chamber”: it is a room for sleeping, not just any room." },
     { id: "there-are", type: "gap", prompt: "“There are two bedrooms.”", before: "Il y ", after: " deux chambres.", accept: ["a"], strictAccents: true, why: "Il y a stays the same for one or many. This a has no accent." },
@@ -85,31 +41,7 @@ const appointment: Lesson = {
   id: "appointment",
   title: "Make an appointment",
   summary: "Phone a clinic or an office and agree a time.",
-  notes: [
-    {
-      title: "On the phone",
-      body: ["*Allô* is only for answering or checking the line. To greet someone, still say *bonjour*."],
-      words: [
-        { fr: "Je voudrais prendre rendez-vous.", en: "I’d like to make an appointment." },
-        { fr: "Vous êtes libre mardi ?", en: "Are you free on Tuesday?" },
-        { fr: "Ça me convient.", en: "That suits me." },
-        { fr: "Pouvez-vous répéter, s’il vous plaît ?", en: "Can you repeat that, please?" },
-      ],
-    },
-    {
-      title: "Can, and dates",
-      body: [
-        "*Pouvoir*, “can”, is followed by a verb in its basic form: *Je peux venir.*",
-        "Dates use le and a plain number: *le trois mai*. Only the first is different: *le premier mai*.",
-      ],
-      words: [
-        { fr: "je peux, tu peux", en: "I can, you can" },
-        { fr: "il peut / elle peut", en: "he can / she can" },
-        { fr: "nous pouvons, vous pouvez", en: "we can, you can" },
-        { fr: "ils peuvent", en: "they can" },
-      ],
-    },
-  ],
+  notes: appointmentNotes,
   exercises: [
     { id: "book", type: "order", prompt: "Say: “I’d like to make an appointment.”", tiles: ["rendez-vous.", "Je", "faire", "prendre", "voudrais"], answer: ["Je", "voudrais", "prendre", "rendez-vous."], why: "French “takes” an appointment: prendre rendez-vous." },
     { id: "can", type: "gap", prompt: "“I can come on Thursday.”", before: "Je ", after: " venir jeudi.", accept: ["peux"], why: "Je peux + basic verb. No small word between them." },
@@ -125,34 +57,7 @@ const yesterday: Lesson = {
   id: "yesterday",
   title: "What you did",
   summary: "Talk about the past with the passé composé.",
-  notes: [
-    {
-      title: "Have + done",
-      body: [
-        "The everyday past has two parts: avoir, then a past form. *J’ai travaillé* means both “I worked” and “I have worked”.",
-        "For -er verbs, change -er to -é. The accent matters: *je mange* is “I eat”, *j’ai mangé* is “I ate”.",
-      ],
-      words: [
-        { fr: "J’ai travaillé hier.", en: "I worked yesterday." },
-        { fr: "J’ai fini.", en: "I have finished." },
-        { fr: "J’ai fait mes devoirs.", en: "I did my homework." },
-        { fr: "J’ai vu un film.", en: "I saw a film." },
-        { fr: "J’ai pris le bus.", en: "I took the bus." },
-      ],
-    },
-    {
-      title: "Went, came, left: use être",
-      body: [
-        "A small group of verbs, mostly about coming and going, uses être. The past form then agrees with the person.",
-        "For “not”, wrap the first part: *Je n’ai pas travaillé.*",
-      ],
-      words: [
-        { fr: "Je suis allé. / Je suis allée.", en: "I went. (man / woman)" },
-        { fr: "Elle est arrivée.", en: "She arrived." },
-        { fr: "Ils sont partis.", en: "They left." },
-      ],
-    },
-  ],
+  notes: yesterdayNotes,
   exercises: [
     { id: "ate", type: "gap", prompt: "“I ate at noon.” (manger) Mind the accent.", before: "J’ai ", after: " à midi.", accept: ["mangé"], strictAccents: true, why: "Manger becomes mangé. Without the accent it is the present." },
     { id: "match-past", type: "match", prompt: "Match the past forms.", pairs: [["j’ai fait", "I did"], ["j’ai vu", "I saw"], ["j’ai pris", "I took"], ["j’ai fini", "I finished"]], why: "Fait, vu and pris are irregular, so learn them early." },
@@ -168,34 +73,7 @@ const plans: Lesson = {
   id: "plans",
   title: "Your plans",
   summary: "Say what you are going to do, and why.",
-  notes: [
-    {
-      title: "Going to",
-      body: [
-        "This works just as in English: *je vais* + a verb in its basic form. *Je vais étudier* is “I’m going to study”.",
-        "For “not”, wrap vais: *Je ne vais pas travailler.*",
-      ],
-      words: [
-        { fr: "demain", en: "tomorrow" },
-        { fr: "la semaine prochaine", en: "next week" },
-        { fr: "l’année prochaine", en: "next year" },
-        { fr: "Je vais étudier au Canada.", en: "I’m going to study in Canada." },
-      ],
-    },
-    {
-      title: "A false friend for exam day",
-      body: [
-        "*Passer un examen* means to take an exam, not to pass it. To pass is *réussir*.",
-        "Give your reasons with *parce que* (because) and *pour* (in order to).",
-      ],
-      words: [
-        { fr: "Je vais passer le TEF.", en: "I’m going to take the TEF." },
-        { fr: "Je vais réussir.", en: "I’m going to pass." },
-        { fr: "parce que je veux travailler", en: "because I want to work" },
-        { fr: "pour travailler", en: "in order to work" },
-      ],
-    },
-  ],
+  notes: plansNotes,
   exercises: [
     { id: "false-friend", type: "choice", prompt: "“J’ai passé le TEF hier.” What does it mean?", options: ["I passed the TEF yesterday.", "I took the TEF yesterday.", "I failed the TEF yesterday."], answer: "I took the TEF yesterday.", why: "Passer is only to take the exam. “I passed” is J’ai réussi." },
     { id: "going-to", type: "gap", prompt: "“I’m going to work tomorrow.” (travailler)", before: "Je vais ", after: " demain.", accept: ["travailler"], why: "After vais, the verb stays in its basic form." },

@@ -150,6 +150,18 @@
   &:hover { background: var(--panel); }
 }
 
+/* How to say it, under the French. The switch at the top of a lesson hides it. */
+@utility sound {
+  display: block;
+  margin-top: 2px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.35;
+}
+main:has(.show-sounds:not(:checked)) .sound { display: none; }
+
 /* A full-width line inside a frame. */
 @utility row {
   display: flex;

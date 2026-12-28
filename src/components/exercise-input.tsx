@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import type { Answer, Exercise } from "@/content/types";
-import { recording, SLOW } from "@/lib/speech";
+import { recording } from "@/lib/recording";
+import { SLOW } from "@/lib/speech";
 
 type Of<T extends Exercise["type"]> = Extract<Exercise, { type: T }>;
 type Props<T extends Exercise["type"]> = {

@@ -1,0 +1,51 @@
+import { check, list, mistakes, note, pattern, steps, table, text, tip } from "../kit";
+
+const notes = [
+  note("Reading an advert", "*Il y a* means both “there is” and “there are”. It never changes.",
+    list(["un appartement meublé", "a furnished flat"], ["une chambre", "a bedroom"], ["une cuisine", "a kitchen"], ["le loyer", "the rent"], ["Il y a deux chambres.", "There are two bedrooms."], ["une petite annonce", "a small ad"], ["à louer", "for rent"], ["à vendre", "for sale"])),
+  note("Rooms and furniture", "",
+    table("m:un, le | f:une, la", ["le salon | la cuisine", "living room, kitchen"], ["le couloir | la chambre", "corridor, bedroom"], ["le balcon | la salle de bains", "balcony, bathroom"], ["le jardin | les toilettes", "garden, toilet"], ["le garage | la cave", "garage, cellar"]),
+    table("m:un | f:une", ["un lit | une table", "bed, table"], ["un canapé | une chaise", "sofa, chair"], ["un frigo | une armoire", "fridge, wardrobe"], ["un four | une machine à laver", "oven, washing machine"], ["un bureau | une étagère", "desk, shelf"], ["un évier | une douche", "sink, shower"], ["un tapis | une fenêtre", "carpet, window"]),
+    tip("*Une chambre* is a bedroom. Any room is *une pièce*. And *un studio* has only one.")),
+  note("Crack the code of an advert", "Adverts save space with short forms. These words are the ones you will meet most.",
+    list(["trois pièces", "three rooms: living room and two bedrooms"], ["un studio", "a one-room flat"], ["une colocation", "a shared flat"], ["un colocataire", "a flatmate"], ["quarante mètres carrés", "40 square metres"], ["charges comprises", "bills included"], ["sans ascenseur", "without a lift"], ["au troisième étage", "on the third floor"], ["lumineux", "bright"], ["calme", "quiet"], ["proche du métro", "near the metro"], ["libre tout de suite", "available now"], ["la caution", "the deposit"], ["non-fumeur", "non-smoker"]),
+    tip("In France, *T2* or *F2* means a living room and one bedroom. In Québec, *un trois et demi* means three rooms and a bathroom, which counts as a half. And the first floor in France is one flight up.")),
+  note("Asking about it", [
+    "One TEF speaking task is a phone call: you see an advert and ask questions about it. These questions work for many adverts.",
+    "“Which” or “what” before a noun is quel, and it agrees: *quel loyer*, *quelle adresse*.",
+  ],
+    list(["Je vous appelle au sujet de l’annonce.", "I’m calling about the advert."], ["Est-ce que l’appartement est encore disponible ?", "Is the flat still available?"], ["Quel est le loyer ?", "What is the rent?"], ["Est-ce que le chauffage est compris ?", "Is heating included?"], ["Quelle est l’adresse ?", "What is the address?"], ["C’est à quel étage ?", "Which floor is it on?"], ["Combien de pièces y a-t-il ?", "How many rooms are there?"], ["Est-ce que c’est meublé ?", "Is it furnished?"], ["Il y a un ascenseur ?", "Is there a lift?"], ["Est-ce que c’est près des transports ?", "Is it near public transport?"], ["Est-ce que les animaux sont acceptés ?", "Are pets allowed?"], ["Quand est-ce que je peux visiter ?", "When can I visit?"], ["Il faut payer une caution ?", "Do I have to pay a deposit?"], ["À partir de quand est-il libre ?", "From when is it free?"])),
+  note("Plan the call", "You do not need to invent. Follow the same order each time.",
+    steps("Greet and say why you call.", "Ask if it is still free.", "Ask about the flat: rooms, floor, furniture.", "Ask about money: rent, bills, deposit.", "Ask about the area: transport, shops.", "Fix a visit.", "Thank them and say goodbye."),
+    text("Between two questions, react. It shows that you understand."),
+    list(["D’accord.", "OK."], ["Très bien.", "Very good."], ["Ah, c’est parfait !", "Oh, that’s perfect!"], ["C’est un peu cher.", "It’s a bit expensive."], ["Et les charges ?", "And the bills?"], ["Je note.", "I’m writing it down."])),
+  note("A model call", "",
+    list(["Allô, bonjour. Je vous appelle au sujet de l’appartement.", "Hello. I’m calling about the flat."], ["Oui, bonjour. Il est toujours libre.", "Yes, hello. It’s still free."], ["Très bien. Il y a combien de chambres ?", "Very good. How many bedrooms are there?"], ["Deux chambres et un grand salon.", "Two bedrooms and a big living room."], ["Et quel est le loyer ?", "And what is the rent?"], ["Neuf cents dollars, chauffage compris.", "Nine hundred dollars, heating included."], ["Est-ce que je peux visiter samedi ?", "Can I visit on Saturday?"], ["Oui, à quatorze heures.", "Yes, at 2 pm."], ["Parfait. Merci, et à samedi !", "Perfect. Thank you, see you on Saturday!"])),
+  note("Visit the flat", "Use *il y a* and place words to say what you see.",
+    list(["C’est lumineux.", "It’s bright."], ["C’est petit, mais pratique.", "It’s small but practical."], ["La cuisine est à gauche.", "The kitchen is on the left."], ["La fenêtre donne sur la rue.", "The window looks onto the street."], ["Les voisins sont calmes ?", "Are the neighbours quiet?"], ["Est-ce qu’il y a Internet ?", "Is there internet?"], ["L’eau chaude marche bien ?", "Does the hot water work well?"], ["Je le prends !", "I’ll take it!"], ["Je vais réfléchir.", "I’ll think about it."])),
+  note("Papers and contract", "Finding a flat needs papers. Know the words before you go.",
+    list(["le propriétaire", "the landlord"], ["le locataire", "the tenant"], ["un bail", "a lease"], ["signer le contrat", "to sign the contract"], ["une pièce d’identité", "an ID"], ["une fiche de paie", "a payslip"], ["un garant", "a guarantor"], ["l’état des lieux", "the check of the flat, in and out"], ["déménager", "to move out"], ["emménager", "to move in"], ["les clés", "the keys"]),
+    tip("Never send money before you have seen the flat and met the owner. False adverts exist in every country.")),
+  note("When something breaks", "",
+    pattern([["Le chauffage", "what"], ["ne marche pas", "doesn’t work", "n"]], ["Le chauffage ne marche pas.", "The heating doesn’t work."], ["La douche ne marche pas.", "The shower doesn’t work."]),
+    list(["Il y a une fuite d’eau.", "There’s a water leak."], ["Il n’y a pas d’électricité.", "There’s no electricity."], ["Les voisins font du bruit.", "The neighbours are noisy."], ["Pouvez-vous envoyer quelqu’un ?", "Can you send someone?"], ["C’est urgent.", "It’s urgent."])),
+  note("Describe your home", "",
+    list(["J’habite dans un petit appartement au deuxième étage.", "I live in a small flat on the second floor."], ["Il y a trois pièces et un balcon.", "There are three rooms and a balcony."], ["Je partage l’appartement avec un ami.", "I share the flat with a friend."], ["Ma chambre est petite, mais confortable.", "My bedroom is small but comfortable."], ["J’aime le quartier parce qu’il est calme.", "I like the area because it’s quiet."])),
+  note("Common mistakes", "",
+    mistakes(
+      ["Il y a sont deux chambres.", "Il y a deux chambres.", "*Il y a* never changes, and needs no other verb."],
+      ["Combien est le loyer ?", "Quel est le loyer ?", "Ask “what is the rent”. Or: *Le loyer est de combien ?*"],
+      ["Je veux louer mon appartement. (as a tenant)", "Je cherche un appartement à louer.", "*Louer* means both to rent and to rent out. Be clear."],
+      ["dans le troisième étage", "au troisième étage", "“On” a floor is *au*."],
+    )),
+  note("Check yourself", "",
+    check(
+      ["What does “charges comprises” mean?", "Bills are included in the rent."],
+      ["Ask if there is a washing machine.", "*Est-ce qu’il y a une machine à laver ?*"],
+      ["Ask when you can visit.", "*Quand est-ce que je peux visiter ?*"],
+      ["What is “une colocation”?", "A flat you share with others."],
+      ["Write ten questions about a flat, without looking.", "Check them against the list above."],
+    )),
+];
+
+export default notes;

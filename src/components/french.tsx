@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { splitFrench } from "@/content/spoken";
+import { splitFrench } from "@/content/marks";
 import type { Story, Tone, Word } from "@/content/types";
-import { setSlow, speak, stop, useSay, useVoice } from "@/lib/speech";
+import { setSlow, setSounds, speak, stop, useSay, useVoice } from "@/lib/speech";
 
 export function SpeakerIcon({ className = "" }: { className?: string }) {
   return (
@@ -17,6 +17,11 @@ export function SpeakerIcon({ className = "" }: { className?: string }) {
 
 /** French puts a space before ? ! : and ;. This one keeps them on the line of the word before. */
 export const typeset = (french: string) => french.replace(/ (?=[?!:;»])/g, "\u00a0");
+
+/** How to say the French above it. The recording already says it, so screen readers skip this. */
+export function Sound({ children }: { children?: string }) {
+  return children ? <span aria-hidden translate="no" className="sound">{children}</span> : null;
+}
 
 /** French inside a sentence. Touch it to hear it. */
 export function French({ children }: { children: string }) {
@@ -45,7 +50,7 @@ function WordRow({ word }: { word: Word }) {
   return (
     <button type="button" className="row say items-center" {...useSay(word.fr)}>
       <span className="grid min-w-0 flex-1 items-baseline gap-x-6 sm:grid-cols-2">
-        <span lang="fr" translate="no" className="text-lg leading-snug font-semibold"><Noun>{word.fr}</Noun></span>
+        <span lang="fr" translate="no" className="text-lg leading-snug font-semibold"><Noun>{word.fr}</Noun><Sound>{word.sound}</Sound></span>
         <span className="text-soft">{word.en}</span>
       </span>
       <SpeakerIcon />
@@ -92,7 +97,7 @@ function Line({ line, mine, name }: { line: Story["lines"][number]; mine: boolea
       <button type="button" data-tone={mine ? "a" : undefined} {...useSay(line.fr)}
         className={`card say items-start rounded-2xl! ${mine ? "rounded-br-sm!" : "rounded-bl-sm! border-hair! bg-paper!"}`}>
         <span className="min-w-0 flex-1">
-          <span lang="fr" translate="no" className="block text-lg leading-snug font-semibold">{typeset(line.fr)}</span>
+          <span lang="fr" translate="no" className="block text-lg leading-snug font-semibold">{typeset(line.fr)}<Sound>{line.sound}</Sound></span>
           <span className="mt-1 block leading-snug text-soft">{line.en}</span>
         </span>
         <SpeakerIcon className="mt-0.5" />
@@ -103,14 +108,20 @@ function Line({ line, mine, name }: { line: Story["lines"][number]; mine: boolea
 
 /** The slow switch, plus a message when a recording won't load. Silences the voice on leaving. */
 export function VoiceControls() {
-  const { slow, failed } = useVoice();
+  const { slow, sounds, failed } = useVoice();
   useEffect(() => stop, []);
   return (
     <>
-      <label className="flex min-h-12 w-fit cursor-pointer items-center gap-3 font-semibold">
-        <input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} className="switch" />
-        Speak slowly
-      </label>
+      <div className="flex flex-wrap gap-x-5">
+        <label className="flex min-h-12 w-fit cursor-pointer items-center gap-3 font-semibold">
+          <input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} className="switch" />
+          Speak slowly
+        </label>
+        <label className="flex min-h-12 w-fit cursor-pointer items-center gap-3 font-semibold">
+          <input type="checkbox" checked={sounds} onChange={(e) => setSounds(e.target.checked)} className="switch show-sounds" />
+          Show sounds
+        </label>
+      </div>
       <div role="status" className="pointer-events-none fixed inset-x-0 bottom-0 z-20">
         {failed && (
           <p className="rise mx-auto mb-4 w-fit max-w-[calc(100%-2rem)] rounded-xl bg-ink px-5 py-3 text-canvas">

@@ -1,0 +1,60 @@
+import { cards, check, choose, line, list, mistakes, note, pattern, steps, table, text, tip } from "../kit";
+
+const notes = [
+  note("From words to real life", "In Units 1 to 4 you built the grammar. From here on you use it: in a shop, at the doctor’s, on the phone. We begin with the first ten seconds of every meeting, because they decide how the rest goes.",
+    list(["bonjour", "hello, good day"], ["salut", "hi (to friends)"], ["merci", "thank you"], ["s’il vous plaît", "please (polite)"], ["au revoir", "goodbye"]),
+    tip("The j in *bonjour* is the soft sound in the English word “measure”, not ज. The *on* is a nose vowel, like the one in हुँ, so don’t pronounce the n.")),
+  note("Bonjour is a key, not a word", [
+    "Say *bonjour* when you walk into a shop, an office, a waiting room or a lift. In Kathmandu you can ask a shopkeeper the price straight away. In Paris that feels rude, and the answer may be cold.",
+    "The rule is simple: no question before *bonjour*.",
+  ],
+    steps("Look at the person and say *Bonjour, madame* or *Bonjour, monsieur*.", "Wait for their *bonjour*. It takes one second.", "Now ask your question.", "Before you go, say *Merci, au revoir*."),
+    list(["Bonjour, madame.", "Good morning. (to a woman)"], ["Bonjour, monsieur.", "Good morning. (to a man)"], ["Bonjour, messieurs-dames.", "Good morning, everyone. (entering a café)"], ["Merci, bonne journée !", "Thank you, have a good day!"], ["Vous aussi !", "You too!"]),
+    tip("You greet a person once a day. If you meet a colleague again in the afternoon, a smile or *re-bonjour* is enough.")),
+  note("Which greeting, and when?", "",
+    line(["Bonjour !", "morning and afternoon"], ["Bonsoir !", "from about 6 pm"], ["Bonne soirée !", "leaving in the evening"], ["Bonne nuit !", "going to bed"]),
+    choose("Who is in front of you?", ["friends and family", "Salut, ça va ?", "Hi, how are you?", "b"], ["everybody else", "Bonjour, vous allez bien ?", "Hello, are you well?", "c"]),
+    tip("In Québec, *Bonjour* is often followed by “Hi” in Montreal shops: “Bonjour-Hi!”. It means you may answer in either language. And there, *bonjour* can also mean goodbye.")),
+  note("You already know tu and vous", [
+    "English has one “you”. Nepali has several, so this part is easier for you than for most English speakers.",
+    "*Tu* is close to तिमी: friends, children, people your age. *Vous* is close to तपाईं: strangers, officials, older people. Vous is also the “you” for any group.",
+  ],
+    table("b:tu, तिमी | c:vous, तपाईं",
+      ["Comment vas-tu ? | Comment allez-vous ?", "How are you?"], ["s’il te plaît | s’il vous plaît", "please"], ["Excuse-moi. | Excusez-moi.", "Excuse me."], ["Tu peux m’aider ? | Vous pouvez m’aider ?", "Can you help me?"], ["Et toi ? | Et vous ?", "And you?"]),
+    text("One difference: most French speakers say *tu* to their own parents and grandparents, even where Nepali would use तपाईं. It is not a lack of respect. It shows that you are close."),
+    list(["On peut se tutoyer ?", "Shall we say tu?"], ["Tu peux me dire tu.", "You can say tu to me."], ["Je préfère vous dire vous.", "I’d rather say vous."])),
+  note("Tu or vous: hard cases", "Ask yourself what you would say in Nepali. Then check here.",
+    table("#Person | Example",
+      ["your boss: vous | Vous avez une minute ?", "Do you have a minute? Until they offer tu."], ["a colleague your age: tu | Tu déjeunes avec nous ?", "Are you having lunch with us? In many offices, from the first day."], ["a seller: vous | Vous avez du lait ?", "Do you have milk?"], ["a friend’s parents: vous | Vous êtes très gentils.", "You are very kind. Until they offer tu."], ["another student: tu | Tu as compris l’exercice ?", "Did you understand the exercise? Even if you have never met."], ["a child: tu | Tu as quel âge ?", "How old are you?"], ["an examiner: vous | Vous pouvez répéter ?", "Can you repeat? In every exam."]),
+    tip("In Québec people move to *tu* faster than in France. With officials and older people, *vous* is still right.")),
+  note("The two-line chat", "*Ça va ?* is often not a real question. It is part of hello. Give a short answer and ask back.",
+    cards(["they ask", "Ça va ?", "How are you?", "a"], ["you answer and ask back", "Oui, ça va, et toi ?", "Fine, and you?", "b"]),
+    list(["Je vais bien.", "I’m well."], ["Très bien, merci, et vous ?", "Very well, thank you, and you?"], ["Ça va, un peu fatigué.", "OK, a bit tired. (a man)"], ["Bof, pas terrible.", "Meh, not great. (friends)"], ["Et la famille ?", "And the family?"], ["Tout va bien.", "Everything’s fine."])),
+  note("Hands, cheeks and distance", [
+    "In France, friends and family often kiss lightly on the cheek. This is *la bise*. One, two, three or four kisses: it depends on the region. At work, people shake hands or only say bonjour.",
+    "You do not have to. A smile, a hand on the heart or a small wave is fine. *Namaste* with joined hands is also understood and liked.",
+  ],
+    list(["faire la bise", "to kiss on the cheek"], ["serrer la main", "to shake hands"], ["Je préfère ne pas faire la bise.", "I’d rather not kiss."], ["Enchanté.", "Pleased to meet you. (a man speaks)"], ["Enchantée.", "Pleased to meet you. (a woman speaks)"])),
+  note("Introduce one person to another", "",
+    pattern([["Je te présente", "let me introduce"], ["mon amie", "who", "b"], ["Asha", "name"]], ["Je te présente mon amie Asha.", "This is my friend Asha. (to a friend)"], ["Je vous présente monsieur Rai.", "Let me introduce Mr Rai. (polite)"], ["Voici ma collègue.", "This is my colleague."]),
+    list(["Ravi de vous rencontrer.", "Delighted to meet you. (a man speaks)"], ["Moi de même.", "Likewise."], ["On se connaît ?", "Do we know each other?"])),
+  note("Leave politely", "Do not just walk away. French has small sentences to close a talk.",
+    list(["Je dois y aller.", "I have to go."], ["Il est tard, je rentre.", "It’s late, I’m going home."], ["C’était un plaisir.", "It was a pleasure."], ["À la prochaine !", "Until next time!"], ["On s’appelle ?", "Shall we call each other?"], ["Bonne continuation !", "All the best! (you may not meet again)"], ["Dis bonjour à ta mère !", "Say hello to your mother!"])),
+  note("Common mistakes", "",
+    mistakes(
+      ["Pardon, où est la gare ? (with no greeting)", "Bonjour, excusez-moi, où est la gare ?", "Greet first, then ask."],
+      ["Salut, monsieur.", "Bonjour, monsieur.", "*Salut* and *monsieur* do not fit together."],
+      ["Comment tu allez ?", "Comment allez-vous ?", "*Allez* only goes with vous."],
+      ["Je suis bien, merci.", "Je vais bien, merci.", "For health, French says “I go well”."],
+    )),
+  note("Check yourself", "",
+    check(
+      ["You enter a bakery. What is your first word?", "*Bonjour !*"],
+      ["You speak to three friends. Tu or vous?", "Vous, because it is a group."],
+      ["A man thanks you and wishes you a good day. Answer.", "*Merci, vous aussi !*"],
+      ["Introduce your brother to your teacher.", "*Je vous présente mon frère.*"],
+      ["You must leave a party. What do you say?", "*Je dois y aller. Bonne soirée !*"],
+    )),
+];
+
+export default notes;

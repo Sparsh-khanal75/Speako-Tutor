@@ -1,0 +1,52 @@
+import { check, list, mistakes, note, pattern, table, text, tip, verb } from "../kit";
+
+const notes = [
+  note("My, for one or many", [
+    "“My” follows the thing you own, not you: *mon père*, *ma mère*, *mes parents*. A man and a woman both say *ma mère*.",
+    "*Frère* covers both दाइ and भाइ. To be exact, say *mon grand frère* (older) or *mon petit frère* (younger). *Sœur* works the same way for दिदी and बहिनी.",
+  ],
+    list(["mon père", "my father"], ["ma mère", "my mother"], ["mon frère, ma sœur", "my brother, my sister"], ["mes parents", "my parents"], ["mon grand frère", "दाइ, my older brother"], ["mon petit frère", "भाइ, my younger brother"], ["ma grande sœur", "दिदी, my older sister"], ["ma petite sœur", "बहिनी, my younger sister"]),
+    tip("*Mes parents* are only your mother and father. For all your relatives, say *ma famille*.")),
+  note("Avoir, to have", "French people “have” their age: *J’ai vingt ans* is word for word “I have twenty years”. Never use être for age.",
+    verb("to have", "j’[ai]", "tu [as]", "il [a]", "nous‿[avons]", "vous‿[avez]", "ils‿[ont]"),
+    list(["J’ai deux sœurs.", "I have two sisters."], ["Tu as des enfants ?", "Do you have children?"], ["Nous avons un fils.", "We have a son."], ["Je n’ai pas de frère.", "I don’t have a brother."], ["Mon père a cinquante-huit ans.", "My father is fifty-eight."])),
+  note("The family tree in Nepali and French", "Nepali is much more exact. This table shows the closest French word, and how to be precise if it matters.",
+    table("#Nepali | French",
+      ["बुबा, आमा | mon père, ma mère", "father, mother"], ["हजुरबुबा, हजुरआमा | mon grand-père, ma grand-mère", "grandparents"], ["काका, मामा | mon oncle", "uncle"], ["काकी, सानीआमा, फुपू | ma tante", "aunt"], ["भतिजा, भान्जा | mon neveu", "nephew"], ["भतिजी, भान्जी | ma nièce", "niece"], ["ससुरा, सासू | mon beau-père, ma belle-mère", "parents-in-law"], ["भाउजू | ma belle-sœur", "sister-in-law"], ["भिनाजु | mon beau-frère", "brother-in-law"]),
+    list(["mon oncle, le frère de ma mère", "my uncle, my mother’s brother"], ["du côté de mon père", "on my father’s side"]),
+    tip("In Nepal you call many people दाइ or दिदी. In French, *mon frère* is only for your real brother. For others, use their name or *monsieur* and *madame*.")),
+  note("Big, small, alone", "",
+    list(["une grande famille", "a big family"], ["une famille nombreuse", "a family with many children"], ["Nous sommes cinq dans ma famille.", "There are five of us in my family."], ["Je suis l’aîné.", "I’m the eldest. (man)"], ["Je suis la cadette.", "I’m the younger one. (woman)"], ["Je suis fils unique. / Je suis fille unique.", "I’m an only child. (man / woman)"], ["Mes grands-parents vivent avec nous.", "My grandparents live with us."], ["Ma sœur est mariée.", "My sister is married."], ["Ils ont eu un bébé.", "They’ve had a baby."], ["Mon grand-père est décédé.", "My grandfather has passed away."])),
+  note("His mother, her mother", "*Son*, *sa* and *ses* do not tell you if the owner is a man or a woman.",
+    table("m:son | f:sa | p:ses", ["son père | sa mère | ses parents", "his or her"], ["son mari | sa femme | ses enfants", "her husband, his wife, children"]),
+    list(["Voici Karim et sa femme.", "This is Karim and his wife."], ["Asha est venue avec son mari.", "Asha came with her husband."], ["leur fille", "their daughter"], ["leurs filles", "their daughters"])),
+  note("Talk about someone in your family", "Name, age, job, place, one nice detail. Five short sentences make a portrait.",
+    pattern([["Ma sœur", "who", "f"], ["s’appelle", "is called", "v"], ["Maya", "name"]], ["Ma sœur s’appelle Maya.", "My sister’s name is Maya."]),
+    list(["Elle a dix-neuf ans.", "She’s nineteen."], ["Elle étudie à Katmandou.", "She studies in Kathmandu."], ["Elle est drôle et très bavarde.", "She’s funny and very talkative."], ["Nous nous entendons bien.", "We get on well."], ["Je l’appelle tous les soirs.", "I call her every evening."]),
+    text("To compare, use *plus … que* (more than) and *moins … que* (less than)."),
+    list(["Elle est plus jeune que moi.", "She’s younger than me."], ["Mon frère est plus grand que mon père.", "My brother is taller than my father."], ["Il est moins patient que ma mère.", "He’s less patient than my mother."], ["Je ressemble à ma mère.", "I look like my mother."])),
+  note("Questions about family", "",
+    table("tu | vous", ["Tu as des frères et sœurs ? | Vous avez des frères et sœurs ?", "Do you have brothers and sisters?"], ["Tu es marié ? | Vous êtes marié ?", "Are you married?"], ["Ils ont quel âge ? | Ils ont quel âge ?", "How old are they?"]),
+    list(["Que font tes parents ?", "What do your parents do?"], ["Ta famille habite où ?", "Where does your family live?"], ["Tu vois souvent ta famille ?", "Do you often see your family?"]),
+    tip("In France and Canada, some questions are private when you have just met: salary, marriage, children, religion. Let the other person start.")),
+  note("Family parties", "",
+    list(["un anniversaire", "a birthday"], ["un mariage", "a wedding"], ["une naissance", "a birth"], ["une fête", "a party, a festival"], ["Noël", "Christmas"], ["les vacances", "the holidays"], ["un cadeau", "a present"], ["un gâteau d’anniversaire", "a birthday cake"], ["Toute la famille se réunit.", "The whole family gets together."], ["Les jeunes reçoivent la bénédiction des anciens.", "The young receive a blessing from the elders."])),
+  note("Common mistakes", "",
+    mistakes(
+      ["Je suis vingt ans.", "J’ai vingt ans.", "You have your age."],
+      ["mon mère", "ma mère", "*Mère* is feminine. You don’t matter."],
+      ["J’ai deux frère.", "J’ai deux frères.", "Write the s, even if it is silent."],
+      ["ma grand frère", "mon grand frère", "*Frère* is masculine."],
+      ["la femme de mon père’s", "la femme de mon père", "French has no ’s. Use *de*."],
+    )),
+  note("Check yourself", "",
+    check(
+      ["दिदी in French?", "*ma grande sœur*"],
+      ["Say “I have a brother and two sisters”.", "*J’ai un frère et deux sœurs.*"],
+      ["“sa mère”: his or her mother?", "Both. Only the talk can tell."],
+      ["Say “They have three children”. Listen for the z.", "*Ils ont trois enfants.*"],
+      ["Describe one person from your family.", "Name, age, job, place, one detail."],
+    )),
+];
+
+export default notes;

@@ -1,14 +1,5 @@
 import { useSyncExternalStore } from "react";
-
-/** Where the recording of a piece of French lives. Changing the text needs a new recording. */
-export const recording = (text: string) =>
-  `/audio/${text
-    .toLowerCase()
-    .replace(/œ/g, "oe")
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")}.mp3`;
+import { recording } from "./recording";
 
 export const SLOW = 0.7;
 
@@ -18,9 +9,11 @@ type Voice = {
   /** How long it lasts, known once it starts. */
   seconds: number | null;
   slow: boolean;
+  /** Whether “how to say it” shows under the French. */
+  sounds: boolean;
   failed: boolean;
 };
-let voice: Voice = { playing: null, seconds: null, slow: false, failed: false };
+let voice: Voice = { playing: null, seconds: null, slow: false, sounds: true, failed: false };
 const silent = voice;
 const listeners = new Set<() => void>();
 let audio: HTMLAudioElement | undefined;
@@ -69,6 +62,8 @@ export function setSlow(slow: boolean) {
   if (audio) audio.playbackRate = slow ? SLOW : 1;
   set({ slow });
 }
+
+export const setSounds = (sounds: boolean) => set({ sounds });
 
 export const useVoice = () =>
   useSyncExternalStore(

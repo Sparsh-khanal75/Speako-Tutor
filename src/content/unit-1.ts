@@ -1,38 +1,15 @@
 import type { Lesson } from "./types";
 import { sayHello } from "./say-hello";
+import introduceYourselfNotes from "./notes/introduce-yourself";
+import numbersNotes from "./notes/numbers";
+import whereFromNotes from "./notes/where-from";
+import askQuestionNotes from "./notes/ask-question";
 
 const introduceYourself: Lesson = {
   id: "introduce-yourself",
   title: "Introduce yourself",
   summary: "Your name, your job, and the verb être.",
-  notes: [
-    {
-      title: "Your name",
-      body: [
-        "*Je m’appelle* means “I call myself”. It is the normal way to give your name.",
-        "To ask politely, say *Comment vous appelez-vous ?* With someone your age, say *Tu t’appelles comment ?*",
-      ],
-      words: [
-        { fr: "Je m’appelle Asha.", en: "My name is Asha." },
-        { fr: "Enchanté. / Enchantée.", en: "Pleased to meet you. (man / woman speaking)" },
-      ],
-    },
-    {
-      title: "Être, to be",
-      body: [
-        "*Être* is the most useful verb in French. The s at the end of suis and es is silent.",
-        "Jobs take no “a”: *Je suis étudiant*, not “Je suis un étudiant”. A woman says *étudiante*, much as Nepali has राम्रो and राम्री.",
-      ],
-      words: [
-        { fr: "je suis", en: "I am" },
-        { fr: "tu es", en: "you are (तिमी)" },
-        { fr: "il est / elle est", en: "he is / she is" },
-        { fr: "nous sommes", en: "we are" },
-        { fr: "vous êtes", en: "you are (तपाईं, or a group)" },
-        { fr: "ils sont / elles sont", en: "they are" },
-      ],
-    },
-  ],
+  notes: introduceYourselfNotes,
   exercises: [
     { id: "name", type: "order", prompt: "Say: “Hello, my name is Asha.”", tiles: ["Asha.", "m’appelle", "suis", "Bonjour,", "je"], answer: ["Bonjour,", "je", "m’appelle", "Asha."], why: "Je m’appelle already means “my name is”, so you don’t need suis." },
     { id: "match-etre", type: "match", prompt: "Match each person with the right form of être.", pairs: [["je", "suis"], ["elle", "est"], ["nous", "sommes"], ["vous", "êtes"]], why: "These forms are irregular, so learn them as pairs." },
@@ -48,32 +25,7 @@ const numbers: Lesson = {
   id: "numbers",
   title: "Numbers",
   summary: "Count to 100, and understand a phone number.",
-  notes: [
-    {
-      title: "Zero to twenty",
-      body: ["After sixteen, French simply adds: *dix-sept* is ten-seven, *dix-huit* is ten-eight, *dix-neuf* is ten-nine."],
-      words: [
-        { fr: "un, deux, trois, quatre, cinq", en: "1, 2, 3, 4, 5" },
-        { fr: "six, sept, huit, neuf, dix", en: "6, 7, 8, 9, 10" },
-        { fr: "onze, douze, treize, quatorze, quinze", en: "11, 12, 13, 14, 15" },
-        { fr: "seize, dix-sept, dix-huit, dix-neuf, vingt", en: "16, 17, 18, 19, 20" },
-      ],
-    },
-    {
-      title: "The strange part: 70, 80, 90",
-      body: [
-        "From 70, French does sums. 70 is sixty-ten, 80 is four twenties, and 90 is four twenties and ten.",
-        "Both France and Canada use these. In France, phone numbers are read in pairs, so 78 is heard as one number: *soixante-dix-huit*.",
-      ],
-      words: [
-        { fr: "trente, quarante, cinquante, soixante", en: "30, 40, 50, 60" },
-        { fr: "soixante-dix", en: "70 (60 + 10)" },
-        { fr: "quatre-vingts", en: "80 (4 × 20)" },
-        { fr: "quatre-vingt-dix", en: "90 (4 × 20 + 10)" },
-        { fr: "cent", en: "100" },
-      ],
-    },
-  ],
+  notes: numbersNotes,
   exercises: [
     { id: "match-small", type: "match", prompt: "Match the numbers.", pairs: [["sept", "7"], ["douze", "12"], ["seize", "16"], ["vingt", "20"]], why: "Watch out for deux (2) and douze (12), and for six (6) and seize (16)." },
     { id: "nineteen", type: "gap", prompt: "Write 19 in words.", before: "", after: "", accept: ["dix-neuf", "dix neuf"], why: "Ten-nine: dix-neuf." },
@@ -89,32 +41,7 @@ const whereFrom: Lesson = {
   id: "where-from",
   title: "Where you’re from",
   summary: "Countries, nationalities and languages.",
-  notes: [
-    {
-      title: "Countries have a gender",
-      body: [
-        "Most countries ending in e are feminine: *la France*, *l’Inde*. Most others are masculine: *le Népal*, *le Canada*.",
-        "That decides the small word for “in” and “from”. Masculine: *au Népal*, *du Népal*. Feminine: *en France*, *de France*.",
-      ],
-      words: [
-        { fr: "Je viens du Népal.", en: "I come from Nepal." },
-        { fr: "J’habite en Inde.", en: "I live in India." },
-        { fr: "J’habite au Canada.", en: "I live in Canada." },
-      ],
-    },
-    {
-      title: "Nationality and language",
-      body: [
-        "A man is *népalais*, a woman is *népalaise*. You hear the s only in *népalaise*.",
-        "The language is *le népali*. Languages, and nationalities used as adjectives, have no capital letter.",
-      ],
-      words: [
-        { fr: "Je suis népalais. / Je suis népalaise.", en: "I am Nepali. (man / woman)" },
-        { fr: "Je parle népali et anglais.", en: "I speak Nepali and English." },
-        { fr: "Je parle un peu français.", en: "I speak a little French." },
-      ],
-    },
-  ],
+  notes: whereFromNotes,
   exercises: [
     { id: "from-nepal", type: "gap", prompt: "“I come from Nepal.”", before: "Je viens ", after: " Népal.", accept: ["du"], why: "Le Népal is masculine, and de + le becomes du." },
     { id: "in-canada", type: "choice", prompt: "“I live in Canada.”", options: ["J’habite en Canada.", "J’habite au Canada.", "J’habite à Canada."], answer: "J’habite au Canada.", why: "Le Canada is masculine, so use au." },
@@ -130,31 +57,7 @@ const askQuestion: Lesson = {
   id: "ask-question",
   title: "Ask a question",
   summary: "Three ways to ask, from casual to formal.",
-  notes: [
-    {
-      title: "Same question, three styles",
-      body: [
-        "Casual: raise your voice at the end. Neutral: put *est-ce que* in front. Formal: swap the verb and vous.",
-        "*Est-ce que* works a little like के at the start of a Nepali question. It is always safe, in speech and in the TEF.",
-      ],
-      words: [
-        { fr: "Tu parles anglais ?", en: "Do you speak English? (casual)" },
-        { fr: "Est-ce que vous parlez anglais ?", en: "Do you speak English? (neutral)" },
-        { fr: "Parlez-vous anglais ?", en: "Do you speak English? (formal)" },
-      ],
-    },
-    {
-      title: "Question words",
-      body: ["Put the question word before est-ce que: *Où est-ce que vous habitez ?*"],
-      words: [
-        { fr: "où", en: "where" },
-        { fr: "quand", en: "when" },
-        { fr: "combien", en: "how much, how many" },
-        { fr: "pourquoi", en: "why" },
-        { fr: "comment", en: "how" },
-      ],
-    },
-  ],
+  notes: askQuestionNotes,
   exercises: [
     { id: "match-words", type: "match", prompt: "Match the question words.", pairs: [["où", "where"], ["quand", "when"], ["pourquoi", "why"], ["combien", "how much"]], why: "Où has an accent. Without it, ou means “or”." },
     { id: "est-ce-que", type: "order", prompt: "Ask, in the neutral style: “Do you live here?”", tiles: ["vous", "ici ?", "Est-ce que", "habitez", "habite"], answer: ["Est-ce que", "vous", "habitez", "ici ?"], why: "After est-ce que, the word order is the same as in a statement." },

@@ -41,7 +41,12 @@ export type Note = {
 };
 
 /** French can hold [brackets] around the part to colour, such as an ending. */
-export type Word = { fr: string; en: string };
+export type Word = {
+  fr: string;
+  en: string;
+  /** How to say it, spelled for an English reader. Added from sounds.json when the page is made. */
+  sound?: string;
+};
 
 /**
  * One colour code for the whole course: masculine, feminine, plural, verb, not.
@@ -69,12 +74,23 @@ export type Block =
   | { type: "pictures"; items: (Word & { picture: Picture })[] }
   /** A drawing of a person with numbered parts. */
   | { type: "body"; parts: (Word & { at: [x: number, y: number] })[] }
-  /** French between *stars* can be touched here too. */
+  | { type: "words"; words: Word[] }
+  /** Forms side by side. Touching a row says all of them, except the labels. */
+  | { type: "table"; heads: { text: string; tone?: Tone; label?: boolean }[]; rows: (Word & { cells: string[] })[] }
+  /** A word about language, its Nepali name, and what it means. */
+  | { type: "terms"; terms: { term: string; nepali?: string; meaning: string }[] }
+  /** The wrong way crossed out, then the right one to hear. */
+  | { type: "mistakes"; items: { wrong: string; fr: string; why: string; sound?: string }[] }
+  /** Questions with the answer hidden until it is asked for. */
+  | { type: "check"; items: { question: string; answer: string }[] }
+  /** French between *stars* can be touched in these too, and in meanings, whys and answers. */
+  | { type: "steps"; steps: string[] }
+  | { type: "text"; text: string }
   | { type: "tip"; text: string };
 
 export type Story = {
   title: string;
-  lines: { who: string; fr: string; en: string }[];
+  lines: { who: string; fr: string; en: string; sound?: string }[];
 };
 
 export type Lesson = {
