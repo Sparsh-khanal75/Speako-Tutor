@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useSyncExternalStore, ViewTransition } from "react";
 import { saveAttempt } from "@/app/actions";
-import { KiteMark } from "./kites";
+import { Chevron, KiteMark } from "./kites";
 import { getLesson, lessons, units } from "@/content/course";
 import { dropAttempt, useKeptAttempts } from "@/lib/guest";
 import { localDay, streak, withKept, type Progress } from "@/lib/progress";
@@ -40,11 +40,10 @@ export function CourseMap({ saved, signedIn }: { saved: Progress; signedIn: bool
 
   const { xp, best, read, days } = withKept(saved, kept, getLesson);
   const isDone = (id: string) => read.includes(id) || Boolean(best[id]);
-  const nextUp = lessons.find((l) => !isDone(l.id))?.id;
   const run = signedIn !== null && today ? streak(days, today) : null;
   const show = (n: number) => (signedIn === null ? "–" : n);
 
-  const upNext = lessons.find((l) => l.id === nextUp);
+  const upNext = signedIn === null ? undefined : lessons.find((l) => !isDone(l.id));
 
   return (
     <>
@@ -58,6 +57,12 @@ export function CourseMap({ saved, signedIn }: { saved: Progress; signedIn: bool
                 ? "Read a lesson today to keep your streak."
                 : "Read a lesson today to start a streak.")}
           </p>
+          {/* Holds its place until the session is known, so the list below doesn't jump. */}
+          {(signedIn === null || upNext) && (
+            <div className="mt-5 min-h-12">
+              {upNext && <Link href={`/lesson/${upNext.id}`} className="btn">{upNext === lessons[0] ? "Start" : "Read next"}: {upNext.title}</Link>}
+            </div>
+          )}
         </div>
         <dl className="frame grid grid-cols-3 divide-x divide-hair">
           <Stat label="day streak" value={run ? run.length : "–"} />
@@ -85,7 +90,7 @@ export function CourseMap({ saved, signedIn }: { saved: Progress; signedIn: bool
               {unit.lessons.map((l) => {
                 const done = isDone(l.id);
                 const score = best[l.id];
-                const isNext = signedIn !== null && l === upNext;
+                const isNext = l === upNext;
                 return (
                   <li key={l.id}>
                     <Link href={`/lesson/${l.id}`} className="row items-center">
@@ -97,7 +102,8 @@ export function CourseMap({ saved, signedIn }: { saved: Progress; signedIn: bool
                         <span className="block leading-snug text-soft">{l.summary}</span>
                         {score && <span className="mt-1 block font-semibold">Practice: {score.correct} of {score.total} right first time</span>}
                       </span>
-                      {isNext ? <span className="btn px-4! max-sm:hidden">Read next</span> : <Chevron />}
+                      {isNext && <span className="font-semibold">Next</span>}
+                      <Chevron />
                     </Link>
                   </li>
                 );
@@ -107,14 +113,6 @@ export function CourseMap({ saved, signedIn }: { saved: Progress; signedIn: bool
         );
       })}
     </>
-  );
-}
-
-function Chevron() {
-  return (
-    <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-soft" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m9 5 7 7-7 7" />
-    </svg>
   );
 }
 

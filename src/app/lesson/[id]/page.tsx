@@ -3,14 +3,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { BlockView, ColourKey } from "@/components/blocks";
-import { Contents } from "@/components/contents";
+import { Contents, LessonBar } from "@/components/contents";
 import { FinishReading } from "@/components/finish-reading";
-import { Sentence, StoryView, VoiceControls, Words } from "@/components/french";
+import { Sentence, StoryView, VoiceControls, VoiceStatus, Words } from "@/components/french";
 import { Header } from "@/components/header";
 import { KiteMark } from "@/components/kites";
 import { getLesson, lessons, units } from "@/content/course";
 import { storySounds, withSounds } from "@/content/sounds";
 import { stories } from "@/content/stories";
+
+const signs = [
+  ["ⁿ", "through your nose, not as an n"],
+  ["zh", "the s in “measure”"],
+  ["ü", "“ee” with round lips"],
+  ["eu", "“ay” with round lips"],
+];
 
 export const generateStaticParams = () => lessons.map(({ id }) => ({ id }));
 
@@ -51,33 +58,31 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
           </div>
         </div>
         <div className="wrap grid gap-x-16 lg:grid-cols-[15rem_minmax(0,44rem)]">
-          <aside className="z-10 self-start max-lg:sticky max-lg:top-0 max-lg:-mx-4 max-lg:border-b max-lg:border-hair max-lg:bg-canvas max-lg:px-4 max-lg:py-1 lg:sticky lg:top-8 lg:mt-12">
+          <LessonBar parts={parts} />
+          <aside className="sticky top-8 mt-12 hidden max-h-[calc(100dvh-4rem)] flex-col gap-6 self-start lg:flex">
             <VoiceControls />
-            <div className="mt-6 hidden lg:block">
-              <Contents parts={parts} />
-              <div className="mt-8"><ColourKey /></div>
-            </div>
+            <Contents parts={parts} />
+            <ColourKey />
           </aside>
           <article className="min-w-0">
             <div className="mt-8 lg:mt-12">
-              <p className="text-lg text-pretty">Touch any <span className="french">underlined French</span> or any line with a speaker to hear it. The colours always mean the same thing.</p>
-              <p className="sound mt-3! text-base!">The grey line under the French shows how it sounds. Say ⁿ through your nose, not as an n. Zh is the s in “measure”. For ü, say “ee” with round lips, and for eu, say “ay” with round lips.</p>
+              <p className="prose">Touch any <span className="french">underlined French</span> or any line with a speaker to hear it. The colours always mean the same thing.</p>
               <div className="mt-4 lg:hidden"><ColourKey /></div>
-              <details className="frame group mt-6 lg:hidden">
-                <summary className="flex min-h-14 cursor-pointer items-center justify-between px-5 font-semibold">
-                  In this lesson: {parts.length} parts
-                  <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-soft group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
-                </summary>
-                <ol className="divide-y divide-hair border-t border-hair">
-                  {parts.map((p) => <li key={p.id}><a href={`#${p.id}`} className="flex min-h-12 items-center px-5 py-2 leading-snug">{p.title}</a></li>)}
-                </ol>
-              </details>
+              <p className="prose mt-6">The grey line under the French shows how to say it. Four signs are special:</p>
+              <dl className="mt-3 grid gap-x-8 gap-y-2 text-soft sm:grid-cols-2">
+                {signs.map(([sign, how]) => (
+                  <div key={sign} className="flex items-baseline gap-3">
+                    <dt className="w-6 shrink-0 text-xl leading-none font-semibold text-ink">{sign}</dt>
+                    <dd>{how}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
             {notes.map((note, i) => (
               <section key={note.title} id={parts[i].id} className="mt-16">
                 <h2>{note.title}</h2>
                 {note.body.map((p) => (
-                  <p key={p} className="mt-3 text-lg text-pretty"><Sentence>{p}</Sentence></p>
+                  <p key={p} className="prose mt-3"><Sentence>{p}</Sentence></p>
                 ))}
                 {note.blocks?.map((b, j) => <BlockView key={j} block={b} />)}
                 {note.words && <Words words={note.words} />}
@@ -91,6 +96,7 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
             <p className="mt-6"><Link href="/learn" className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4">Back to all lessons</Link></p>
           </article>
         </div>
+        <VoiceStatus />
       </main>
     </div>
   );

@@ -12,10 +12,10 @@ import { SaveStatus, useSaveAttempt } from "./save-attempt";
 
 export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const [round, setRound] = useState(0);
-  return <Run key={round} lesson={lesson} again={() => setRound(round + 1)} />;
+  return <Run key={round} lesson={lesson} moved={round > 0} again={() => setRound(round + 1)} />;
 }
 
-function Run({ lesson, again }: { lesson: Lesson; again: () => void }) {
+function Run({ lesson, moved, again }: { lesson: Lesson; moved: boolean; again: () => void }) {
   const { exercises } = lesson;
   // Exercises still to get right. A wrong one goes to the back.
   const [queue, setQueue] = useState(() => exercises.map((_, i) => i));
@@ -32,9 +32,9 @@ function Run({ lesson, again }: { lesson: Lesson; again: () => void }) {
 
   // Move focus to the new step for keyboard and screen reader users.
   useEffect(() => {
-    if (turn > 0 && document.activeElement?.id !== "gap") heading.current?.focus();
+    if ((moved || turn > 0) && document.activeElement?.id !== "gap") heading.current?.focus();
     window.scrollTo(0, 0);
-  }, [turn]);
+  }, [turn, moved]);
 
   function check() {
     if (!ex || answer === null) return;
@@ -71,6 +71,7 @@ function Run({ lesson, again }: { lesson: Lesson; again: () => void }) {
             <KiteMark className="absolute -top-5 -left-4 h-10 w-8 rotate-90" />
           </div>
         </div>
+        <p aria-hidden className="font-semibold tabular-nums">{done} of {steps}</p>
         </div>
       </header>
 
@@ -110,6 +111,8 @@ function Bar({ tone, children }: { tone?: "good" | "bad"; children: React.ReactN
 
 function Finished({ lesson, answers, again }: { lesson: Lesson; answers: FirstAnswers; again: () => void }) {
   const status = useSaveAttempt(lesson.id, answers);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
   // Skipped questions have no answer.
   const asked = lesson.exercises.filter((e) => Object.hasOwn(answers, e.id));
   const missed = asked.filter((e) => !grade(e, answers[e.id]).correct);
@@ -119,7 +122,7 @@ function Finished({ lesson, answers, again }: { lesson: Lesson; answers: FirstAn
   return (
     <main id="main" className="wrap max-w-3xl! flex-1 py-12">
       <KiteMark state="done" className="launch h-24 w-20" />
-      <h1 className="mt-4">{missed.length ? "Practice finished" : "All right first time"}</h1>
+      <h1 ref={heading} tabIndex={-1} className="mt-4 outline-none">{missed.length ? "Practice finished" : "All right first time"}</h1>
       <p className="mt-3 text-xl">You got {right} of {asked.length} right first time.</p>
       <p className="mt-4 inline-block rounded-xl bg-marigold px-4 py-1 text-2xl font-semibold text-[#14213d]">
         +{attemptXp(right)} XP

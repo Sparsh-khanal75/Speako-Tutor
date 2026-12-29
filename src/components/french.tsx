@@ -106,29 +106,31 @@ function Line({ line, mine, name }: { line: Story["lines"][number]; mine: boolea
   );
 }
 
-/** The slow switch, plus a message when a recording won't load. Silences the voice on leaving. */
-export function VoiceControls() {
-  const { slow, sounds, failed } = useVoice();
-  useEffect(() => stop, []);
+function Switch({ label, checked, onChange, className = "" }: { label: string; checked: boolean; onChange: (on: boolean) => void; className?: string }) {
   return (
-    <>
-      <div className="flex flex-wrap gap-x-5">
-        <label className="flex min-h-12 w-fit cursor-pointer items-center gap-3 font-semibold">
-          <input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} className="switch" />
-          Speak slowly
-        </label>
-        <label className="flex min-h-12 w-fit cursor-pointer items-center gap-3 font-semibold">
-          <input type="checkbox" checked={sounds} onChange={(e) => setSounds(e.target.checked)} className="switch show-sounds" />
-          Show sounds
-        </label>
-      </div>
-      <div role="status" className="pointer-events-none fixed inset-x-0 bottom-0 z-20">
-        {failed && (
-          <p className="rise mx-auto mb-4 w-fit max-w-[calc(100%-2rem)] rounded-xl bg-ink px-5 py-3 text-canvas">
-            That recording didn’t load. Check your connection and touch it again.
-          </p>
-        )}
-      </div>
-    </>
+    <label className="flex min-h-12 w-fit cursor-pointer items-center gap-3 font-semibold">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className={`switch ${className}`} />
+      {label}
+    </label>
   );
 }
+
+export const SlowSwitch = () => <Switch label="Speak slowly" checked={useVoice().slow} onChange={setSlow} />;
+export const SoundSwitch = () => <Switch label="Show sounds" checked={useVoice().sounds} onChange={setSounds} className="show-sounds" />;
+
+/** Once per page that speaks: a message when a recording won't load. Silences the voice on leaving. */
+export function VoiceStatus() {
+  const { failed } = useVoice();
+  useEffect(() => stop, []);
+  return (
+    <div role="status" className="pointer-events-none fixed inset-x-0 bottom-0 z-20">
+      {failed && (
+        <p className="rise mx-auto mb-4 w-fit max-w-[calc(100%-2rem)] rounded-xl bg-ink px-5 py-3 text-canvas">
+          That recording didn’t load. Check your connection and touch it again.
+        </p>
+      )}
+    </div>
+  );
+}
+
+export const VoiceControls = () => <div className="flex flex-wrap gap-x-5"><SlowSwitch /><SoundSwitch /></div>;

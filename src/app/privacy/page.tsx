@@ -14,20 +14,20 @@ export default function PrivacyPage() {
   return (
     <>
       <Header />
-      <main id="main" className="wrap max-w-2xl! flex-1 py-12 md:py-16">
+      <main id="main" className="wrap max-w-[36rem]! flex-1 py-12 md:py-16">
         <h1 className="text-4xl!">Privacy</h1>
         <p className="mt-4 text-lg text-pretty">
           Speako is a student project that teaches French. It keeps only what it needs to log you in and remember your
           progress. It has no adverts or tracking, and your data is never sold.
         </p>
-        <p className="mt-2 text-soft">Last changed on 27 December 2026.</p>
+        <p className="mt-2 text-soft">Last changed on 29 December 2026.</p>
 
-        <div className="mt-10 space-y-10 [&_h2]:text-2xl! [&_li]:mt-2 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">
+        <div className="mt-10 space-y-10 [&_h2]:text-2xl! [&_li]:mt-2 [&_li]:text-pretty [&_p]:mt-3 [&_p]:text-pretty [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">
           <section>
             <h2>Without an account</h2>
             <p>
-              Your finished lessons and answers stay in your browser. Clearing this site’s data in your browser deletes
-              them. If you log in later, they move to your account.
+              Your finished lessons, answers and voice settings stay in your browser. Clearing this site’s data in your
+              browser deletes them. If you log in later, your lessons and answers move to your account.
             </p>
           </section>
           <section>

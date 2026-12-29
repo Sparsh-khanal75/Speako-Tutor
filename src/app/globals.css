@@ -72,6 +72,13 @@
   @media (max-width: 479.98px) { padding-inline: 16px; }
 }
 
+/* Reading text: about 70 letters to a line. */
+@utility prose {
+  max-width: 35rem;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
 /* A surface that holds rows or related controls. */
 @utility frame {
   overflow: hidden;

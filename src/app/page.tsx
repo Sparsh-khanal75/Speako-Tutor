@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { StoryView, VoiceControls } from "@/components/french";
+import { StoryView, VoiceControls, VoiceStatus } from "@/components/french";
 import { Header } from "@/components/header";
-import { KiteMark, Kites } from "@/components/kites";
+import { Chevron, KiteMark, Kites } from "@/components/kites";
 import { lessons, units } from "@/content/course";
+import { storySounds } from "@/content/sounds";
 import { stories } from "@/content/stories";
 import type { Tone } from "@/content/types";
 
@@ -50,8 +51,10 @@ export default function Home() {
         <div className="wrap grid gap-x-16 gap-y-16 py-16 md:grid-cols-2 md:py-24">
           <section>
             <h2>Touch a line of this talk</h2>
-            <StoryView story={stories["say-hello"]} />
-            <div className="mt-4"><VoiceControls /></div>
+            <p className="mt-3 text-lg text-pretty text-soft">The grey line shows how to say it.</p>
+            <div className="mt-2"><VoiceControls /></div>
+            <StoryView story={storySounds(stories["say-hello"])} />
+            <VoiceStatus />
           </section>
           <section className="self-start md:sticky md:top-8">
             <h2>Built on what you know</h2>
@@ -92,10 +95,12 @@ export default function Home() {
                     <span className="text-xl leading-snug font-semibold">{i + 1}. {u.title}</span>
                     <span className="leading-snug text-soft">{u.summary}</span>
                   </span>
+                  <Chevron />
                 </Link>
               </li>
             ))}
           </ol>
+          <Link href={`/lesson/${lessons[0].id}`} className="btn mt-8 text-lg">Read the first lesson</Link>
         </section>
       </main>
       <footer className="border-t border-hair">

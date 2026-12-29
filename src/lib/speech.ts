@@ -58,17 +58,47 @@ export function stop() {
   set({ playing: null, seconds: null });
 }
 
+/** The two switches stay as the learner left them. */
+const KEY = "speako.voice";
+let restored = false;
+
+function restore() {
+  if (restored) return;
+  restored = true;
+  try {
+    const kept: unknown = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    if (typeof kept !== "object" || kept === null) return;
+    const { slow, sounds } = kept as Partial<Voice>;
+    set({ slow: slow === true, sounds: sounds !== false });
+  } catch {
+    // Storage is blocked or holds something else. The switches start as usual.
+  }
+}
+
+function keep() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ slow: voice.slow, sounds: voice.sounds }));
+  } catch {
+    // They still work, they just aren't remembered.
+  }
+}
+
 export function setSlow(slow: boolean) {
   if (audio) audio.playbackRate = slow ? SLOW : 1;
   set({ slow });
+  keep();
 }
 
-export const setSounds = (sounds: boolean) => set({ sounds });
+export function setSounds(sounds: boolean) {
+  set({ sounds });
+  keep();
+}
 
 export const useVoice = () =>
   useSyncExternalStore(
     (f) => {
       listeners.add(f);
+      restore();
       return () => listeners.delete(f);
     },
     () => voice,

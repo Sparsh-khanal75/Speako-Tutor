@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KiteMark } from "./kites";
 import { SaveStatus, useSaveAttempt } from "./save-attempt";
 import { READING_XP } from "@/lib/progress";
@@ -18,20 +18,21 @@ export function FinishReading({ lessonId, questions, next }: Props) {
           <button type="button" className="btn mt-4" onClick={() => setFinished(true)}>Mark lesson as read</button>
         </>
       )}
-      <p className="mt-6">
-        <Link href={`/lesson/${lessonId}/practice`} className="inline-block py-2 font-semibold underline underline-offset-4">Test yourself with {questions} questions</Link>{" "}
-        if you like. It’s optional.
-      </p>
+      <p className="mt-6">If you like, check what you remember.</p>
+      <Link href={`/lesson/${lessonId}/practice`} className="tile mt-3 inline-flex items-center font-semibold">Test yourself with {questions} questions</Link>
     </section>
   );
 }
 
 function Finished({ lessonId, next }: Omit<Props, "questions">) {
   const status = useSaveAttempt(lessonId, {});
+  const heading = useRef<HTMLHeadingElement>(null);
+  // The button that was pressed is gone, so focus moves here.
+  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
   return (
     <>
       <KiteMark state="done" className="launch h-20 w-17" />
-      <h2 className="mt-4">Lesson read</h2>
+      <h2 ref={heading} tabIndex={-1} className="mt-4 outline-none">Lesson read</h2>
       <p className="mt-2">Your first read of a lesson earns {READING_XP} XP. Reading any lesson keeps your streak.</p>
       <SaveStatus status={status} />
       <div className="mt-4 flex flex-wrap gap-3">
