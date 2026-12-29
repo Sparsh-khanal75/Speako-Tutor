@@ -1,4 +1,7 @@
+import { getCard, wordId } from "@/lib/cards";
+import { solution } from "@/lib/grade";
 import { recording } from "@/lib/recording";
+import { lessons } from "./course";
 import { plain } from "./marks";
 import sounds from "./sounds.json";
 import type { Block, Note, Story, Word } from "./types";
@@ -27,5 +30,11 @@ export const withSounds = (n: Note): Note => ({
   blocks: n.blocks?.map(inBlock),
   words: n.words?.map((w: Word) => add(w)),
 });
+
+/** The same for the cards, by the id of the French on them. */
+export function cardSounds(): Record<string, string> {
+  const answers = new Set(lessons.flatMap((l) => l.exercises.map((e) => wordId(solution(e)))));
+  return Object.fromEntries(Object.entries(all).filter(([id]) => answers.has(id) || getCard(id)));
+}
 
 export const storySounds = (s: Story): Story => ({ ...s, lines: s.lines.map(add) });

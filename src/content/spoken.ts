@@ -1,6 +1,7 @@
+import { solution } from "@/lib/grade";
 import { plain, splitFrench } from "./marks";
 import { stories } from "./stories";
-import type { Block, Lesson } from "./types";
+import type { Block, Exercise, Lesson } from "./types";
 
 const starred = (text: string) => splitFrench(text).filter((_, i) => i % 2 === 1);
 
@@ -24,6 +25,9 @@ const inBlock = (b: Block): string[] => {
   }
 };
 
+/** Whether an exercise has one French answer to say. */
+export const speaks = (e: Exercise) => e.type !== "match" && !(e.type === "choice" && e.silent);
+
 /** Every piece of French in a lesson that has a recording. */
 export const spoken = (lesson: Lesson): string[] => [
   ...lesson.notes.flatMap((n) => [
@@ -32,5 +36,5 @@ export const spoken = (lesson: Lesson): string[] => [
     ...(n.words ?? []).map((w) => w.fr),
   ]),
   ...stories[lesson.id].lines.map((l) => l.fr),
-  ...lesson.exercises.flatMap((e) => (e.type === "listen" ? e.audio : [])),
+  ...lesson.exercises.filter(speaks).map(solution),
 ];

@@ -26,8 +26,8 @@ export default function PrivacyPage() {
           <section>
             <h2>Without an account</h2>
             <p>
-              Your finished lessons, answers and voice settings stay in your browser. Clearing this site’s data in your
-              browser deletes them. If you log in later, your lessons and answers move to your account.
+              Your finished lessons, answers, card reviews and voice settings stay in your browser. Clearing this site’s data in your
+              browser deletes them. If you log in later, your lessons, answers and reviews move to your account.
             </p>
           </section>
           <section>
@@ -37,6 +37,7 @@ export default function PrivacyPage() {
               <li>your name and email address</li>
               <li>your password, if you chose one, in a scrambled form that nobody can read</li>
               <li>the lessons you finish, when you finish them, and your answers to the exercises</li>
+              <li>the cards you review, the day, and whether you knew them</li>
               <li>your IP address and browser type when you log in, to keep accounts safe</li>
             </ul>
             <p>This is used to log you in, show your progress, and send emails about your account, such as the link that confirms your address.</p>

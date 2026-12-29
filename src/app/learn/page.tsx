@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CourseMap } from "@/components/course-map";
 import { Header } from "@/components/header";
+import { NO_CARDS } from "@/lib/cards";
 import { NO_PROGRESS } from "@/lib/progress";
-import { getProgress, getUser } from "@/lib/user";
+import { getCards, getProgress, getUser } from "@/lib/user";
 
 export const metadata: Metadata = { title: "Lessons" };
 
@@ -12,7 +13,7 @@ export default function LearnPage() {
     <>
       <Header />
       <main id="main" className="wrap flex-1 pt-10 pb-24 sm:pt-14">
-        <Suspense fallback={<CourseMap saved={NO_PROGRESS} signedIn={null} />}>
+        <Suspense fallback={<CourseMap saved={NO_PROGRESS} log={NO_CARDS} signedIn={null} />}>
           <Progress />
         </Suspense>
       </main>
@@ -21,6 +22,6 @@ export default function LearnPage() {
 }
 
 async function Progress() {
-  const [user, saved] = await Promise.all([getUser(), getProgress()]);
-  return <CourseMap saved={saved} signedIn={Boolean(user)} />;
+  const [user, saved, log] = await Promise.all([getUser(), getProgress(), getCards()]);
+  return <CourseMap saved={saved} log={log} signedIn={Boolean(user)} />;
 }

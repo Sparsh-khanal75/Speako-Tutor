@@ -47,11 +47,13 @@ export function solution(ex: Exercise): string {
     case "listen":
       return ex.audio;
     case "order":
-      return ex.answer.join(" ");
+      return ex.answer.join(" ").replace(/ -|- /g, "-");
     case "match":
       return ex.pairs.map(([fr, en]) => `${fr} = ${en}`).join("; ");
     case "gap":
-      return ex.before + ex.accept[0] + ex.after;
+      return ex.before || !ex.after
+        ? ex.before + ex.accept[0] + ex.after
+        : ex.accept[0][0].toUpperCase() + ex.accept[0].slice(1) + ex.after;
   }
 }
 

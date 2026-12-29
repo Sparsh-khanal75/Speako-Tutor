@@ -46,7 +46,7 @@ export function Words({ words }: { words: Word[] }) {
   );
 }
 
-function WordRow({ word }: { word: Word }) {
+export function WordRow({ word }: { word: Word }) {
   return (
     <button type="button" className="row say items-center" {...useSay(word.fr)}>
       <span className="grid min-w-0 flex-1 items-baseline gap-x-6 sm:grid-cols-2">

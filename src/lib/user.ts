@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { NO_CARDS, type CardLog } from "./cards";
 import { NO_PROGRESS, type Progress } from "./progress";
 import { createClient } from "./supabase/server";
 
@@ -23,4 +24,13 @@ export async function getProgress(): Promise<Progress> {
   const { data, error } = await supabase.rpc("get_progress");
   if (error) throw new Error(`Could not load progress: ${error.message}`);
   return data as Progress;
+}
+
+/** Missed exercises and card reviews. */
+export async function getCards(): Promise<CardLog> {
+  const supabase = await createClient();
+  if (!supabase || !(await getUser())) return NO_CARDS;
+  const { data, error } = await supabase.rpc("get_cards");
+  if (error) throw new Error(`Could not load cards: ${error.message}`);
+  return data as CardLog;
 }

@@ -4,7 +4,7 @@ import { signOut } from "@/app/actions";
 import { getUser } from "@/lib/user";
 import { KiteMark } from "./kites";
 
-const item = "flex min-h-12 items-center rounded-xl px-3 hover:bg-panel";
+const item = "flex min-h-12 items-center rounded-xl px-2 sm:px-3 hover:bg-panel";
 
 export function Header() {
   return (
@@ -13,10 +13,11 @@ export function Header() {
       <div className="wrap flex min-h-16 items-center justify-between gap-4">
         <Link href="/" data-unit="rose" className="flex min-h-12 items-center gap-2 text-2xl font-semibold [font-stretch:118%]">
           <KiteMark className="h-8 w-7" />
-          Speako
+          <span className="max-[23rem]:sr-only">Speako</span>
         </Link>
-        <nav className="-mr-3 flex items-center font-semibold">
+        <nav className="-mr-2 flex items-center sm:-mr-3 font-semibold">
           <Link href="/learn" className={item}>Lessons</Link>
+          <Link href="/cards" className={item}>Cards</Link>
           <Suspense fallback={<span className="w-20" />}>
             <Account />
           </Suspense>

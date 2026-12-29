@@ -1,48 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useSyncExternalStore, ViewTransition } from "react";
-import { saveAttempt } from "@/app/actions";
+import { ViewTransition } from "react";
 import { Chevron, KiteMark } from "./kites";
 import { getLesson, lessons, units } from "@/content/course";
-import { dropAttempt, useKeptAttempts } from "@/lib/guest";
-import { localDay, streak, withKept, type Progress } from "@/lib/progress";
-
-const never = () => () => {};
-/** Null on the server, which doesn't know the learner's time zone. */
-const useToday = () => useSyncExternalStore(never, () => localDay(new Date()), () => null);
+import { deck, planDay, withKeptCards, type CardLog } from "@/lib/cards";
+import { streak, withKept, type Progress } from "@/lib/progress";
+import { useToday } from "@/lib/today";
+import { Stat } from "./stat";
+import { useSync } from "./use-sync";
 
 /** signedIn is null while the session is still loading. */
-export function CourseMap({ saved, signedIn }: { saved: Progress; signedIn: boolean | null }) {
-  const router = useRouter();
-  const kept = useKeptAttempts();
+export function CourseMap({ saved, log, signedIn }: { saved: Progress; log: CardLog; signedIn: boolean | null }) {
+  const { attempts, reviews } = useSync(signedIn);
   const today = useToday();
 
-  // Lessons done as a guest move into the account at the first chance.
-  useEffect(() => {
-    if (!signedIn || kept.length === 0) return;
-    let stop = false;
-    (async () => {
-      let moved = false;
-      for (const attempt of kept) {
-        const result = await saveAttempt(attempt).catch(() => "failed" as const);
-        if (stop) return;
-        if (result === "saved") moved = true;
-        if (result === "saved" || result === "invalid") dropAttempt(attempt.id);
-      }
-      if (moved) router.refresh();
-    })();
-    return () => {
-      stop = true;
-    };
-  }, [signedIn, kept, router]);
-
-  const { xp, best, read, days } = withKept(saved, kept, getLesson);
+  const { xp, best, read, days } = withKept(saved, attempts, getLesson);
   const isDone = (id: string) => read.includes(id) || Boolean(best[id]);
-  const run = signedIn !== null && today ? streak(days, today) : null;
+  const run = signedIn !== null && today ? streak([...days, ...reviews.map((r) => r.day)], today) : null;
   const show = (n: number) => (signedIn === null ? "–" : n);
 
+  const cards = withKeptCards(log, attempts, reviews);
+  const plan = signedIn !== null && today ? planDay(deck([...read, ...Object.keys(best)], cards.missed), cards.reviews, today) : null;
+  const waiting = plan ? plan.due.length + plan.fresh.length : 0;
   const upNext = signedIn === null ? undefined : lessons.find((l) => !isDone(l.id));
 
   return (
@@ -52,15 +32,16 @@ export function CourseMap({ saved, signedIn }: { saved: Progress; signedIn: bool
           <h1>Your lessons</h1>
           <p className="mt-3 min-h-7 text-lg text-soft">
             {run && (run.doneToday
-              ? "You’ve done a lesson today. Come back tomorrow to keep your streak."
+              ? "You’ve studied today. Come back tomorrow to keep your streak."
               : run.length > 0
-                ? "Read a lesson today to keep your streak."
+                ? "Read a lesson or go through your cards today to keep your streak."
                 : "Read a lesson today to start a streak.")}
           </p>
           {/* Holds its place until the session is known, so the list below doesn't jump. */}
-          {(signedIn === null || upNext) && (
-            <div className="mt-5 min-h-12">
+          {(signedIn === null || upNext || waiting > 0) && (
+            <div className="mt-5 flex min-h-12 flex-wrap gap-3">
               {upNext && <Link href={`/lesson/${upNext.id}`} className="btn">{upNext === lessons[0] ? "Start" : "Read next"}: {upNext.title}</Link>}
+              {waiting > 0 && <Link href="/cards" className={upNext ? "tile inline-flex items-center font-semibold" : "btn"}>Go through {waiting} {waiting === 1 ? "card" : "cards"}</Link>}
             </div>
           )}
         </div>
@@ -70,7 +51,7 @@ export function CourseMap({ saved, signedIn }: { saved: Progress; signedIn: bool
           <Stat label={`of ${lessons.length} done`} value={show(lessons.filter((l) => isDone(l.id)).length)} />
         </dl>
       </div>
-      {signedIn === false && kept.length > 0 && (
+      {signedIn === false && attempts.length + reviews.length > 0 && (
         <p className="frame mt-6 px-5 py-4">
           Your progress is only in this browser.{" "}
           <Link href="/signup" className="font-semibold underline underline-offset-4">Create an account</Link> to keep it.
@@ -113,14 +94,5 @@ export function CourseMap({ saved, signedIn }: { saved: Progress; signedIn: bool
         );
       })}
     </>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number | string }) {
-  return (
-    <div className="flex flex-col-reverse justify-end px-4 py-4 sm:px-5">
-      <dt className="leading-tight text-soft">{label}</dt>
-      <dd className="text-3xl leading-tight font-semibold tabular-nums [font-stretch:112%]">{value}</dd>
-    </div>
   );
 }

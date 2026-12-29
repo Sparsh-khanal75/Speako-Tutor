@@ -8,6 +8,7 @@ import { grade, solution, type FirstAnswers, type Grade } from "@/lib/grade";
 import { attemptXp } from "@/lib/progress";
 import { ExerciseInput } from "./exercise-input";
 import { KiteMark } from "./kites";
+import { Bar, KiteProgress } from "./practice-parts";
 import { SaveStatus, useSaveAttempt } from "./save-attempt";
 
 export function LessonPlayer({ lesson }: { lesson: Lesson }) {
@@ -64,14 +65,7 @@ function Run({ lesson, moved, again }: { lesson: Lesson; moved: boolean; again: 
       <header className="overflow-x-clip bg-(--unit)">
         <div className="wrap flex max-w-3xl! items-center gap-8 py-2">
         <Link href={`/lesson/${lesson.id}`} className="flex min-h-12 items-center font-semibold underline underline-offset-4">Back to lesson</Link>
-        <div role="progressbar" aria-label="Practice progress" aria-valuemin={0} aria-valuemax={steps} aria-valuenow={done}
-          className="relative mr-5 h-0.5 flex-1 bg-ink/40">
-          <div className="absolute inset-0 origin-left bg-ink transition-transform duration-300 ease-out motion-reduce:transition-none" style={{ transform: `scaleX(${done / steps})` }} />
-          <div className="absolute inset-0 transition-transform duration-300 ease-out motion-reduce:transition-none" style={{ transform: `translateX(${(done / steps) * 100}%)` }}>
-            <KiteMark className="absolute -top-5 -left-4 h-10 w-8 rotate-90" />
-          </div>
-        </div>
-        <p aria-hidden className="font-semibold tabular-nums">{done} of {steps}</p>
+        <KiteProgress label="Practice progress" done={done} total={steps} />
         </div>
       </header>
 
@@ -100,15 +94,6 @@ function Run({ lesson, moved, again }: { lesson: Lesson; moved: boolean; again: 
   );
 }
 
-function Bar({ tone, children }: { tone?: "good" | "bad"; children: React.ReactNode }) {
-  const look = tone === "good" ? "bg-good-bg text-good" : tone === "bad" ? "bg-bad-bg text-bad" : "border-t border-hair bg-paper";
-  return (
-    <footer className={`sticky bottom-0 ${look}`}>
-      <div className="wrap flex max-w-3xl! flex-wrap items-center gap-4 py-4 sm:flex-nowrap">{children}</div>
-    </footer>
-  );
-}
-
 function Finished({ lesson, answers, again }: { lesson: Lesson; answers: FirstAnswers; again: () => void }) {
   const status = useSaveAttempt(lesson.id, answers);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -130,6 +115,7 @@ function Finished({ lesson, answers, again }: { lesson: Lesson; answers: FirstAn
       {missed.length > 0 && (
         <>
           <h2 className="mt-10">Worth another look</h2>
+          <p className="mt-2">These are in <Link href="/cards" className="font-semibold underline underline-offset-4">your cards</Link> now, so you’ll see them again.</p>
           <ul className="frame mt-4 divide-y divide-hair">
             {missed.map((e) => (
               <li key={e.id} className="px-5 py-3">

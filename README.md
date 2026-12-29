@@ -10,6 +10,7 @@ Learn French through English and Nepali, on the way to the TEF. Made for Nepali 
 - Diagrams instead of long rules: sentence patterns, choices, timelines, clocks, a body and more
 - A short dialogue at the end of every lesson
 - Optional practice with five exercise types. Missed exercises come back at the end
+- Flashcards that make themselves, from the words of lessons you read and the questions you miss. [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) decides when each one comes back
 - XP, and a daily streak that follows the learner's own calendar day
 - Guest mode: lessons need no account, and progress stays in the browser
 - Accounts with email and password. Guest progress moves into the account at the first login
@@ -49,6 +50,8 @@ The "Continue with Google" button shows up once Google is switched on in Supabas
 | `src/lib/grade.ts` | Marking, used by both the browser and the server |
 | `public/audio` | A recording of every piece of French you can touch, named after its text. `npm test` names any that are missing |
 | `src/lib/progress.ts` | XP and streak rules |
+| `src/lib/cards.ts` | Which cards a learner has, and when each one is due |
+| `src/components/cards.tsx` | The cards page |
 | `src/components/blocks.tsx`, `pictures.tsx` | Pattern blocks and drawings |
 | `src/components/lesson-player.tsx` | The practice screen |
 | `src/app/actions.ts` | Sign up, log in and saving results |
@@ -70,6 +73,6 @@ The French recordings use a synthetic voice, `ff_siwis` from [Kokoro-82M](https:
 
 ## Next
 
-Flashcards from mistakes, an AI conversation tutor, then TEF practice.
+An AI conversation tutor, then TEF practice.
 
 The typeface is [Anek](https://github.com/EkType/Anek) (SIL Open Font License, copy in `src/app/fonts`). It covers French, English and Nepali.

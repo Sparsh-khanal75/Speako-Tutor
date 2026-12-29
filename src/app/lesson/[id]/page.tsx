@@ -10,6 +10,7 @@ import { Header } from "@/components/header";
 import { KiteMark } from "@/components/kites";
 import { getLesson, lessons, units } from "@/content/course";
 import { storySounds, withSounds } from "@/content/sounds";
+import { wordsIn } from "@/lib/cards";
 import { stories } from "@/content/stories";
 
 const signs = [
@@ -92,7 +93,7 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
               <h2>Read: {story.title}</h2>
               <StoryView story={storySounds(story)} />
             </section>
-            <FinishReading lessonId={lesson.id} questions={lesson.exercises.length} next={next && { id: next.id, title: next.title }} />
+            <FinishReading lessonId={lesson.id} questions={lesson.exercises.length} words={wordsIn(lesson.id)} next={next && { id: next.id, title: next.title }} />
             <p className="mt-6"><Link href="/learn" className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4">Back to all lessons</Link></p>
           </article>
         </div>

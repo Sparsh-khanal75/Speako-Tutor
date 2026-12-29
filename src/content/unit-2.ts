@@ -29,10 +29,10 @@ const time: Lesson = {
   exercises: [
     { id: "match-days", type: "match", prompt: "Match the days.", pairs: [["mardi", "Tuesday"], ["jeudi", "Thursday"], ["samedi", "Saturday"], ["dimanche", "Sunday"]], why: "Mardi and mercredi are easy to mix up. Mercredi is Wednesday." },
     { id: "half-past", type: "gap", prompt: "साढे आठ: “It’s half past eight.”", before: "Il est huit heures et ", after: ".", accept: ["demie"], why: "Et demie comes after the hour." },
-    { id: "quarter-to", type: "choice", prompt: "“Il est neuf heures moins le quart.” What time is it?", options: ["8:45", "9:15", "9:45"], answer: "8:45", why: "Moins means minus: nine o’clock minus a quarter, like पौने नौ." },
+    { id: "quarter-to", type: "choice", prompt: "“Il est neuf heures moins le quart.” What time is it?", options: ["8:45", "9:15", "9:45"], answer: "8:45", silent: true, why: "Moins means minus: nine o’clock minus a quarter, like पौने नौ." },
     { id: "every-monday", type: "choice", prompt: "“I work every Monday.”", options: ["Je travaille lundi.", "Je travaille le lundi.", "Je travaille en lundi."], answer: "Je travaille le lundi.", why: "Le + day means every week." },
     { id: "hear-time", type: "listen", prompt: "What do you hear?", audio: "Il est dix heures et quart.", options: ["Il est six heures et quart.", "Il est dix heures et demie.", "Il est dix heures et quart."], why: "Dix and six rhyme, so listen to the first sound." },
-    { id: "24h", type: "choice", prompt: "The train leaves at “dix-sept heures trente”. When is that?", options: ["7:30 pm", "5:30 pm", "6:30 pm"], answer: "5:30 pm", why: "17:30 is 5:30 pm. Take away twelve." },
+    { id: "24h", type: "choice", prompt: "The train leaves at “dix-sept heures trente”. When is that?", options: ["7:30 pm", "5:30 pm", "6:30 pm"], answer: "5:30 pm", silent: true, why: "17:30 is 5:30 pm. Take away twelve." },
     { id: "course", type: "order", prompt: "Say: “The class starts at nine o’clock.”", tiles: ["heures.", "commence", "à", "Le", "neuf", "cours", "est"], answer: ["Le", "cours", "commence", "à", "neuf", "heures."], why: "À + time says when something happens." },
   ],
 };

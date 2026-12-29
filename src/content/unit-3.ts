@@ -16,7 +16,7 @@ const directions: Lesson = {
     { id: "to-market", type: "gap", prompt: "“I’m going to the market.”", before: "Je vais ", after: " marché.", accept: ["au"], why: "Le marché is masculine: à + le = au." },
     { id: "vont", type: "gap", prompt: "“They are going to the hospital.” (aller)", before: "Ils ", after: " à l’hôpital.", accept: ["vont"], why: "Ils vont. L’hôpital starts with a vowel sound, so à l’." },
     { id: "hear-straight", type: "listen", prompt: "What do you hear?", audio: "Allez tout droit.", options: ["Allez à droite.", "Allez tout droit.", "Allez à gauche."], why: "Droit ends in a “wa” sound. In droite you hear the t." },
-    { id: "far", type: "choice", prompt: "You ask if it’s far. The answer is “Non, c’est à cinq minutes à pied.” What does it mean?", options: ["It’s five minutes by car.", "It’s five kilometres away.", "It’s five minutes on foot."], answer: "It’s five minutes on foot.", why: "À pied is “on foot”. En voiture is “by car”." },
+    { id: "far", type: "choice", prompt: "You ask if it’s far. The answer is “Non, c’est à cinq minutes à pied.” What does it mean?", options: ["It’s five minutes by car.", "It’s five kilometres away.", "It’s five minutes on foot."], answer: "It’s five minutes on foot.", silent: true, why: "À pied is “on foot”. En voiture is “by car”." },
     { id: "near-bank", type: "choice", prompt: "“near the bank”", options: ["près la banque", "près de la banque", "près du banque"], answer: "près de la banque", why: "Près is always followed by de. La banque is feminine, so de la." },
   ],
 };
@@ -75,7 +75,7 @@ const plans: Lesson = {
   summary: "Say what you are going to do, and why.",
   notes: plansNotes,
   exercises: [
-    { id: "false-friend", type: "choice", prompt: "“J’ai passé le TEF hier.” What does it mean?", options: ["I passed the TEF yesterday.", "I took the TEF yesterday.", "I failed the TEF yesterday."], answer: "I took the TEF yesterday.", why: "Passer is only to take the exam. “I passed” is J’ai réussi." },
+    { id: "false-friend", type: "choice", prompt: "“J’ai passé le TEF hier.” What does it mean?", options: ["I passed the TEF yesterday.", "I took the TEF yesterday.", "I failed the TEF yesterday."], answer: "I took the TEF yesterday.", silent: true, why: "Passer is only to take the exam. “I passed” is J’ai réussi." },
     { id: "going-to", type: "gap", prompt: "“I’m going to work tomorrow.” (travailler)", before: "Je vais ", after: " demain.", accept: ["travailler"], why: "After vais, the verb stays in its basic form." },
     { id: "match-when", type: "match", prompt: "Match the time words.", pairs: [["hier", "yesterday"], ["aujourd’hui", "today"], ["demain", "tomorrow"], ["la semaine prochaine", "next week"]], why: "Prochain means next. It takes an e with semaine." },
     { id: "study-canada", type: "order", prompt: "Say: “We are going to study in Canada.”", tiles: ["Canada.", "étudier", "Nous", "au", "étudions", "allons"], answer: ["Nous", "allons", "étudier", "au", "Canada."], why: "Nous allons + étudier. Only aller changes." },

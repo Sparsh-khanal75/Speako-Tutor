@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { getLesson } from "@/content/course";
+import { getCard, isReview } from "@/lib/cards";
 import { gradeLesson, isAttempt } from "@/lib/grade";
 import { site } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
@@ -95,5 +96,19 @@ export async function saveAttempt(attempt: unknown): Promise<"saved" | "guest" |
     p_day: attempt.day ?? null,
   });
   if (error) console.error("record_attempt failed:", error.message);
+  return error ? "failed" : "saved";
+}
+
+/** Stores card reviews, up to 200 at a time. Safe to call twice with the same ones. */
+export async function saveReviews(reviews: unknown): Promise<"saved" | "guest" | "invalid" | "failed"> {
+  if (!Array.isArray(reviews) || reviews.length > 200 || !reviews.every(isReview)) return "invalid";
+
+  const supabase = await createClient();
+  const { data } = (await supabase?.auth.getClaims()) ?? {};
+  if (!supabase || !data) return "guest";
+
+  // Leaves out cards that are no longer in the lessons.
+  const { error } = await supabase.rpc("record_reviews", { p_reviews: reviews.filter((r) => getCard(r.card)) });
+  if (error) console.error("record_reviews failed:", error.message);
   return error ? "failed" : "saved";
 }

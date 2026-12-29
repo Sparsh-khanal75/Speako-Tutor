@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { saveAttempt } from "@/app/actions";
 import type { FirstAnswers } from "@/lib/grade";
-import { dropAttempt, keepAttempt } from "@/lib/guest";
+import { keptAttempts } from "@/lib/guest";
 import { localDay } from "@/lib/progress";
 
-type Status = "saving" | "saved" | "guest" | "failed";
+export type Status = "saving" | "saved" | "guest" | "failed";
 
 /** Saves once, when the component appears. No answers means the lesson was read. */
 export function useSaveAttempt(lessonId: string, answers: FirstAnswers): Status {
@@ -16,11 +16,11 @@ export function useSaveAttempt(lessonId: string, answers: FirstAnswers): Status 
 
   useEffect(() => {
     // Keep a copy first, so a lost connection never loses the lesson.
-    keepAttempt(attempt);
+    keptAttempts.keep(attempt);
     saveAttempt(attempt)
       .catch(() => "failed" as const)
       .then((r) => {
-        if (r === "saved") dropAttempt(attempt.id);
+        if (r === "saved") keptAttempts.drop([attempt]);
         setStatus(r === "invalid" ? "failed" : r);
       });
   }, [attempt]);

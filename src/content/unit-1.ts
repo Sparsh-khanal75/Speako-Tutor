@@ -32,7 +32,7 @@ const numbers: Lesson = {
     { id: "seventy-five", type: "choice", prompt: "Which one is 75?", options: ["soixante-cinq", "soixante-quinze", "quatre-vingt-cinq"], answer: "soixante-quinze", why: "75 is 60 + 15: soixante-quinze." },
     { id: "hear-82", type: "listen", prompt: "Which number do you hear?", audio: "quatre-vingt-deux", options: ["quatre-vingt-douze", "quarante-deux", "quatre-vingt-deux"], why: "Quatre-vingt-deux is 82. Quatre-vingt-douze is 92." },
     { id: "ninety", type: "gap", prompt: "Complete the number 90.", before: "quatre-vingt-", after: "", accept: ["dix"], why: "80 + 10 = 90." },
-    { id: "phone", type: "choice", prompt: "You hear “zéro six, soixante-dix-huit”. Which digits do you write?", options: ["06 68", "06 78", "06 60 18"], answer: "06 78", why: "Soixante-dix-huit is one number, 78. Wait for the end before you write." },
+    { id: "phone", type: "choice", prompt: "You hear “zéro six, soixante-dix-huit”. Which digits do you write?", options: ["06 68", "06 78", "06 60 18"], answer: "06 78", silent: true, why: "Soixante-dix-huit is one number, 78. Wait for the end before you write." },
     { id: "my-number", type: "order", prompt: "Say: “My number is…”", tiles: ["numéro", "est", "Mon", "le…", "suis"], answer: ["Mon", "numéro", "est", "le…"], why: "French adds le before the number itself." },
   ],
 };

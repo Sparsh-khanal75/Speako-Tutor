@@ -6,7 +6,14 @@ type Base = {
 
 export type Exercise = Base &
   (
-    | { type: "choice"; prompt: string; options: string[]; answer: string }
+    | {
+        type: "choice";
+        prompt: string;
+        options: string[];
+        answer: string;
+        /** Set when the answer isn't French, so there is nothing to hear. */
+        silent?: true;
+      }
     | {
         type: "gap";
         prompt: string;
