@@ -1,7 +1,7 @@
 "use client";
 
-import { Fragment } from "react";
-import { Noun, Sentence, Sound, SpeakerIcon, typeset, Words } from "./french";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { Noun, Sentence, Sound, SpeakerIcon, topRow, typeset, Words } from "./french";
 import { Person, PictureView } from "./pictures";
 import { plain } from "@/content/marks";
 import type { Block, Tone, Word } from "@/content/types";
@@ -75,7 +75,7 @@ export function BlockView({ block }: { block: Block }) {
               return (
                 <li key={i} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden className="text-xl font-semibold text-soft">{sign}</span>}
-                  <span data-tone={p.tone} className={`flex h-full flex-col justify-center rounded-xl px-4 py-2 text-center ${p.tone ? "bg-(--mark) text-(--on-mark)" : "bg-paper"}`}>
+                  <span data-tone={p.tone} className={`flex h-full flex-col justify-center rounded-(--round) px-4 py-2 text-center ${p.tone ? "bg-(--mark) text-(--on-mark)" : "bg-paper"}`}>
                     <span lang="fr" translate="no" className="text-xl leading-snug font-semibold">{text}</span>
                     {p.label && <span className="text-[15px] leading-snug">{p.label}</span>}
                   </span>
@@ -91,7 +91,7 @@ export function BlockView({ block }: { block: Block }) {
     case "cards":
       return block.question ? (
         <div className="mt-6">
-          <p className="w-fit rounded-xl bg-ink px-5 py-3 text-lg leading-snug font-semibold text-canvas">{block.question}</p>
+          <p className="w-fit rounded-(--round) bg-ink px-5 py-3 text-lg leading-snug font-semibold text-canvas">{block.question}</p>
           <ul className="ml-6">
             {block.cards.map((c) => (
               <li key={c.label + c.fr} className="relative pt-3 pl-8 not-last:before:absolute not-last:before:top-0 not-last:before:left-0 not-last:before:h-full not-last:before:border-l-2 not-last:before:border-line after:absolute after:top-0 after:left-0 after:h-[calc(50%+6px)] after:w-8 after:rounded-bl-xl after:border-b-2 after:border-l-2 after:border-line">
@@ -153,10 +153,10 @@ export function BlockView({ block }: { block: Block }) {
       const columns = { "--columns": `repeat(${count}, minmax(0, 1fr))` } as React.CSSProperties;
       return (
         <div className="frame mt-6" style={columns}>
-          <div className={`grid grid-cols-(--columns) gap-x-2 bg-panel px-4 py-3 text-[15px] leading-snug font-semibold ${fit.stack ? "max-sm:hidden" : ""} ${fit.below ? "sm:pr-13" : "sm:pr-67"}`}>
+          <div className={`grid grid-cols-(--columns) gap-x-2 px-4 py-3 ${topRow} ${fit.stack ? "max-sm:hidden" : ""} ${fit.below ? "sm:pr-13" : "sm:pr-67"}`}>
             {block.heads.map((h, i) => <span key={i} data-tone={h.tone} className={h.tone && "text-(--word)"}>{h.text}</span>)}
           </div>
-          <ul className="divide-y divide-hair border-t border-hair">
+          <ul className="divide-y divide-hair">
             {block.rows.map((r) => <li key={r.cells.join()}><Forms row={r} heads={block.heads} fit={fit} /></li>)}
           </ul>
         </div>
@@ -193,21 +193,12 @@ export function BlockView({ block }: { block: Block }) {
         </ul>
       );
     case "steps":
-      return (
-        <ol className="mt-6 grid gap-4">
-          {block.steps.map((s, i) => (
-            <li key={s} className="flex gap-4 text-lg">
-              <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-ink leading-none font-semibold text-canvas">{i + 1}</span>
-              <span className="min-w-0 pt-0.5 text-pretty"><Sentence>{s}</Sentence></span>
-            </li>
-          ))}
-        </ol>
-      );
+      return <Steps steps={block.steps} />;
     case "check":
       return (
         <div className="frame mt-6">
-          <p className="bg-panel px-5 py-3 font-semibold">Try it, then touch to see the answer</p>
-          <ul className="divide-y divide-hair border-t border-hair">
+          <p className={`px-5 py-3 ${topRow}`}>Try it, then touch to see the answer</p>
+          <ul className="divide-y divide-hair">
             {block.items.map((c) => (
               <li key={c.question}>
                 <details className="group">
@@ -224,7 +215,7 @@ export function BlockView({ block }: { block: Block }) {
       );
     case "tip":
       return (
-        <div data-unit="sun" className="mt-6 flex gap-4 rounded-2xl bg-(--unit) p-5">
+        <div data-unit="sun" className="mt-6 flex gap-4 rounded-(--round-lg) bg-(--unit) p-5">
           <svg aria-hidden viewBox="0 0 24 24" className="size-7 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M8.5 16.5a6.5 6.5 0 1 1 7 0V18h-7ZM10 21.5h4" fill="var(--marigold)" />
           </svg>
@@ -232,6 +223,37 @@ export function BlockView({ block }: { block: Block }) {
         </div>
       );
   }
+}
+
+/** Steps to follow. The one you are reading stands out. */
+function Steps({ steps }: { steps: string[] }) {
+  const list = useRef<HTMLOListElement>(null);
+  const [here, setHere] = useState(-1);
+
+  useEffect(() => {
+    const items = [...list.current!.children];
+    // A thin line across the screen, a little above its middle.
+    const line = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        const i = items.indexOf(e.target);
+        setHere((now) => (e.isIntersecting ? i : now === i ? -1 : now));
+      }),
+      { rootMargin: "-42% 0px -57%" },
+    );
+    items.forEach((li) => line.observe(li));
+    return () => line.disconnect();
+  }, []);
+
+  return (
+    <ol ref={list} className="-mx-4 mt-6">
+      {steps.map((s, i) => (
+        <li key={s} data-here={here === i || undefined} className="step text-lg">
+          <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-(--round) bg-ink leading-none font-semibold text-canvas">{i + 1}</span>
+          <span className="min-w-0 pt-0.5 text-pretty"><Sentence>{s}</Sentence></span>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 type Fit = { stack: string | false; below: boolean };
@@ -281,7 +303,7 @@ function Point({ word, tone }: { word: Word; tone: Tone }) {
   return (
     <li data-tone={tone} className="relative flex min-w-0 flex-1 before:absolute before:bg-line max-sm:before:inset-y-0 max-sm:before:left-[23px] max-sm:before:w-0.5 max-sm:first:before:top-1/2 max-sm:last:before:bottom-1/2 sm:before:inset-x-0 sm:before:top-[19px] sm:before:h-0.5 sm:first:before:left-1/2 sm:last:before:right-1/2">
       <button type="button" {...useSay(plain(word.fr))}
-        className="say flex min-h-14 w-full items-center gap-4 rounded-xl px-3 text-start sm:flex-col sm:gap-2 sm:px-1 sm:py-2 sm:text-center">
+        className="say flex min-h-14 w-full items-center gap-4 rounded-(--round) px-3 text-start sm:flex-col sm:gap-2 sm:px-1 sm:py-2 sm:text-center">
         <span aria-hidden className="size-6 shrink-0 rounded-full border-4 border-paper bg-(--mark)" />
         <span className="min-w-0">
           <span lang="fr" translate="no" className="block leading-snug font-semibold"><Marked>{word.fr}</Marked></span>

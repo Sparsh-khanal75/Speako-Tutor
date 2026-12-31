@@ -1,4 +1,5 @@
 import { solution } from "@/lib/grade";
+import { inShort } from "./in-short";
 import { plain, splitFrench } from "./marks";
 import { stories } from "./stories";
 import type { Block, Exercise, Lesson } from "./types";
@@ -36,5 +37,6 @@ export const spoken = (lesson: Lesson): string[] => [
     ...(n.words ?? []).map((w) => w.fr),
   ]),
   ...stories[lesson.id].lines.map((l) => l.fr),
+  ...[...inShort[lesson.id].points, ...inShort[lesson.id].answers.map(([, a]) => a)].flatMap(starred),
   ...lesson.exercises.filter(speaks).map(solution),
 ];

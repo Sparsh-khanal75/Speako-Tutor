@@ -47,7 +47,7 @@ The "Continue with Google" button shows up once Google is switched on in Supabas
 
 | Path | What it holds |
 |---|---|
-| `src/content` | Lessons and dialogues. `course.ts` lists the units, and `types.ts` describes every block a lesson can use |
+| `src/content` | Lessons and dialogues. `course.ts` lists the units, and `types.ts` describes every block a lesson can use. `in-short.ts` has the key points and quick answers of each lesson |
 | `src/lib/grade.ts` | Marking, used by both the browser and the server |
 | `public/audio` | A recording of every piece of French you can touch, named after its text. `npm test` names any that are missing |
 | `src/lib/progress.ts` | XP and streak rules |

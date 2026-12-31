@@ -38,19 +38,33 @@ export function Noun({ children }: { children: string }) {
   return <><span className="mark" data-tone={tone}>{first}</span> {rest.join(" ")}</>;
 }
 
+/** The dark row on top of a list. */
+export const topRow = "dusk bg-night text-[15px] leading-snug font-semibold";
+
 export function Words({ words }: { words: Word[] }) {
+  const three = words.every((w) => w.fr.length < 24);
   return (
-    <ul className="frame mt-6 divide-y divide-hair">
-      {words.map((w) => <li key={w.fr}><WordRow word={w} /></li>)}
-    </ul>
+    <div className="frame mt-6">
+      <div className={`flex px-5 py-3 sm:pr-14 ${topRow}`}>
+        <div className={`word-line max-sm:flex ${three ? "three" : ""}`}>
+          <span>French</span>
+          <span className={`sound-head ${three ? "" : "sm:hidden"}`}>How to say it</span>
+          <span>Meaning</span>
+        </div>
+      </div>
+      <ul className="divide-y divide-hair">
+        {words.map((w) => <li key={w.fr}><WordRow word={w} three={three} /></li>)}
+      </ul>
+    </div>
   );
 }
 
-export function WordRow({ word }: { word: Word }) {
+export function WordRow({ word, three }: { word: Word; three?: boolean }) {
   return (
     <button type="button" className="row say items-center" {...useSay(word.fr)}>
-      <span className="grid min-w-0 flex-1 items-baseline gap-x-6 sm:grid-cols-2">
-        <span lang="fr" translate="no" className="text-lg leading-snug font-semibold"><Noun>{word.fr}</Noun><Sound>{word.sound}</Sound></span>
+      <span className={`word-line ${three ? "three" : ""}`}>
+        <span lang="fr" translate="no" className="text-lg leading-snug font-semibold"><Noun>{word.fr}</Noun>{!three && <Sound>{word.sound}</Sound>}</span>
+        {three && <Sound>{word.sound ?? " "}</Sound>}
         <span className="text-soft">{word.en}</span>
       </span>
       <SpeakerIcon />

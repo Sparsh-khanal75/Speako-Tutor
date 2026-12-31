@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { lessons, units } from "@/content/course";
 import type { Answer, Exercise } from "@/content/types";
 import { existsSync, readdirSync } from "node:fs";
+import { inShort } from "@/content/in-short";
 import { spoken } from "@/content/spoken";
 import { stories } from "@/content/stories";
 import { recording } from "./recording";
@@ -107,8 +108,16 @@ it("has a story for every lesson", () => {
   expect(Object.keys(stories)).toEqual(lessons.map((l) => l.id));
 });
 
+it("sums up every lesson, and answers questions about it", () => {
+  expect(Object.keys(inShort)).toEqual(lessons.map((l) => l.id));
+  for (const { points, answers } of Object.values(inShort)) {
+    expect(points.length).toBe(4);
+    expect(answers.length).toBe(3);
+  }
+});
+
 it("closes every *star*", () => {
-  for (const text of JSON.stringify(lessons.map((l) => l.notes)).match(/"(?:[^"\\]|\\.)*"/g) ?? [])
+  for (const text of JSON.stringify([lessons.map((l) => l.notes), inShort]).match(/"(?:[^"\\]|\\.)*"/g) ?? [])
     expect(text.split("*").length % 2, text).toBe(1);
 });
 
