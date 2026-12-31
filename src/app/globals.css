@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 /* A Dashain afternoon: kites over the hills. */
-:root {
-  color-scheme: light dark;
+:root { color-scheme: light dark; }
+/* A part of a page that is always dark. */
+.dusk { color-scheme: dark; color: var(--ink); }
+:root, .dusk {
   --canvas: light-dark(#f5f9fd, #0d1628);
   --paper: light-dark(#ffffff, #15213a);
   --panel: light-dark(#eaf3fb, #1d2b49);
@@ -15,6 +17,7 @@
   --hill: light-dark(#2d6a4f, #143d33);
   --kite: light-dark(#c5162e, #d7263d);
   --marigold: #f9b233;
+  --night: #05080f;
   --saying: light-dark(#ffd36b, #7a5410);
   --good: light-dark(#17663f, #7fdcab);
   --good-bg: light-dark(#dcf5e6, #143d2c);
@@ -36,6 +39,7 @@
   --color-sky: var(--sky);
   --color-kite: var(--kite);
   --color-marigold: var(--marigold);
+  --color-night: var(--night);
   --color-good: var(--good);
   --color-good-bg: var(--good-bg);
   --color-bad: var(--bad);
@@ -261,6 +265,12 @@ main:has(.show-sounds:not(:checked)) .sound { display: none; }
   background: var(--ink);
   color: var(--canvas);
   &:focus { top: 8px; }
+}
+
+/* The opening picture, until the moving scene replaces it. */
+.hero-picture {
+  background: var(--night) url("./pictures/night-wide.webp") center / cover;
+  @media (orientation: portrait) { background-image: url("./pictures/night-tall.webp"); }
 }
 
 /* How far down the lesson you are. */

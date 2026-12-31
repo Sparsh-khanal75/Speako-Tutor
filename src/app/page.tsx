@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { StoryView, VoiceControls, VoiceStatus } from "@/components/french";
 import { Header } from "@/components/header";
-import { Chevron, KiteMark, Kites } from "@/components/kites";
+import { Hero } from "@/components/hero";
+import { Chevron, KiteMark } from "@/components/kites";
 import { lessons, units } from "@/content/course";
 import { storySounds } from "@/content/sounds";
 import { stories } from "@/content/stories";
@@ -32,21 +33,9 @@ const colours: { tone: Tone; name: string; before: string; mark: string; after: 
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header over />
       <main id="main" className="flex-1">
-        <section className="overflow-hidden bg-sky">
-          <div className="wrap grid items-end gap-x-8 md:grid-cols-[1fr_1.1fr]">
-            <div className="py-10 md:self-center md:py-20">
-              <h1>Read French, touch it, hear it</h1>
-              <p className="mt-5 max-w-md text-xl leading-snug text-pretty">
-                Short lessons for people who speak Nepali and English, from zero towards the TEF.
-              </p>
-              <Link href={`/lesson/${lessons[0].id}`} className="btn mt-8 text-lg">Read the first lesson</Link>
-              <p className="mt-3">No account needed. Touch a kite to hear it.</p>
-            </div>
-            <Kites />
-          </div>
-        </section>
+        <Hero first={lessons[0].id} />
 
         <div className="wrap grid gap-x-16 gap-y-16 py-16 md:grid-cols-2 md:py-24">
           <section>

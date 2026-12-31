@@ -6,9 +6,10 @@ import { KiteMark } from "./kites";
 
 const item = "flex min-h-12 items-center rounded-xl px-2 sm:px-3 hover:bg-panel";
 
-export function Header() {
+/** `over` lets the page show through, for a page that opens with a picture. */
+export function Header({ over = false }: { over?: boolean }) {
   return (
-    <header className="border-b border-hair bg-paper">
+    <header className={over ? "absolute inset-x-0 top-0 z-10 dusk" : "border-b border-hair bg-paper"}>
       <a href="#main" className="skip">Skip to content</a>
       <div className="wrap flex min-h-16 items-center justify-between gap-4">
         <Link href="/" data-unit="rose" className="flex min-h-12 items-center gap-2 text-2xl font-semibold [font-stretch:118%]">

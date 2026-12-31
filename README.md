@@ -4,6 +4,7 @@ Learn French through English and Nepali, on the way to the TEF. Made for Nepali 
 
 ## What works now
 
+- A home page that opens with one night-time camera shot. Scrolling moves the camera through the headline to a paper kite, which comes apart to show what is in a lesson
 - 35 short lessons to read, in seven units: 20 that build A1 step by step, then 15 for real situations
 - Touch any French to hear it, at normal or slow speed
 - One colour code for grammar: blue is masculine, red is feminine, yellow is plural, green is verbs and grey is "not"
@@ -52,6 +53,9 @@ The "Continue with Google" button shows up once Google is switched on in Supabas
 | `src/lib/progress.ts` | XP and streak rules |
 | `src/lib/cards.ts` | Which cards a learner has, and when each one is due |
 | `src/components/cards.tsx` | The cards page |
+| `src/components/hero.tsx` | The opening of the home page: its words, and when the scene may start |
+| `src/lib/scene` | The scene, drawn with [three.js](https://threejs.org). `index.ts` holds the camera's path, `build.ts` the objects and `lens.ts` the depth of field |
+| `src/app/pictures` | Still pictures of the scene, for browsers without 3D, data saving and very short windows |
 | `src/components/blocks.tsx`, `pictures.tsx` | Pattern blocks and drawings |
 | `src/components/lesson-player.tsx` | The practice screen |
 | `src/app/actions.ts` | Sign up, log in and saving results |
