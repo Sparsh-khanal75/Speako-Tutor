@@ -8,6 +8,7 @@ import { FinishReading } from "@/components/finish-reading";
 import { Sentence, StoryView, VoiceControls, VoiceStatus, Words } from "@/components/french";
 import { Header } from "@/components/header";
 import { KiteMark } from "@/components/kites";
+import { Night } from "@/components/night";
 import { getLesson, lessons, units } from "@/content/course";
 import { inShort } from "@/content/in-short";
 import { storySounds, withSounds } from "@/content/sounds";
@@ -49,19 +50,17 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
     <div data-unit={units[unit].colour} className="flex flex-1 flex-col">
       <div aria-hidden className="reading-line" />
       <Header over />
-      <main id="main" className="lesson flex-1 pb-24">
-        <div data-unit={units[unit].colour} className="dusk overflow-hidden bg-night">
-          <div className="wrap grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-8 gap-y-5 pt-24 pb-10 sm:pt-32 sm:pb-14">
-            <div className="max-sm:col-span-full">
-              <p className="text-soft">Unit {unit + 1}, lesson {place + 1} of {units[unit].lessons.length}</p>
-              <h1 className="mt-3">{lesson.title}</h1>
-            </div>
-            <p className="col-start-1 max-w-xl text-xl leading-snug text-pretty max-sm:self-center sm:text-2xl sm:leading-snug">{lesson.summary}</p>
-            <ViewTransition name={`kite-${lesson.id}`} share="fly" default="none">
-              <span className="col-start-2 sm:row-span-2 sm:row-start-1"><KiteMark className="h-24 w-21 rotate-6 sm:h-44 sm:w-38" /></span>
-            </ViewTransition>
+      <main id="main" className="flex-1 pb-24">
+        <Night unit={units[unit].colour} className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-8 gap-y-5">
+          <div className="max-sm:col-span-full">
+            <p className="text-soft">Unit {unit + 1}, lesson {place + 1} of {units[unit].lessons.length}</p>
+            <h1 className="mt-3">{lesson.title}</h1>
           </div>
-        </div>
+          <p className="col-start-1 max-w-xl text-xl leading-snug text-pretty max-sm:self-center sm:text-2xl sm:leading-snug">{lesson.summary}</p>
+          <ViewTransition name={`kite-${lesson.id}`} share="fly" default="none">
+            <span className="col-start-2 sm:row-span-2 sm:row-start-1"><KiteMark className="h-24 w-21 rotate-6 sm:h-44 sm:w-38" /></span>
+          </ViewTransition>
+        </Night>
         <div className="wrap grid gap-x-16 lg:grid-cols-[15rem_minmax(0,44rem)]">
           <LessonBar parts={parts} />
           <aside className="sticky top-8 mt-12 hidden max-h-[calc(100dvh-4rem)] flex-col gap-6 self-start lg:flex">
@@ -70,7 +69,7 @@ export default async function LessonPage({ params }: PageProps<"/lesson/[id]">) 
             <ColourKey />
           </aside>
           <article className="min-w-0">
-            <section id="short" className="mt-8 rounded-(--round-lg) bg-(--unit) p-5 sm:p-8 lg:mt-12">
+            <section id="short" className="mt-8 rounded-(--round) bg-(--unit) p-5 sm:p-8 lg:mt-12">
               <h2>In short</h2>
               <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
                 {points.map((p) => (

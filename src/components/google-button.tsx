@@ -17,7 +17,7 @@ export function GoogleButton() {
         </svg>
         {pending ? "Opening Google…" : "Continue with Google"}
       </button>
-      {state.error && <p role="alert" className="mt-4 rounded-xl bg-bad-bg px-4 py-3 text-bad">{state.error}</p>}
+      {state.error && <p role="alert" className="mt-4 rounded-(--round) bg-bad-bg px-4 py-3 text-bad">{state.error}</p>}
       <p className="mt-6 flex items-center gap-4 text-soft before:h-px before:flex-1 before:bg-hair after:h-px after:flex-1 after:bg-hair">
         or use your email
       </p>

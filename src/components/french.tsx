@@ -109,7 +109,7 @@ function Line({ line, mine, name }: { line: Story["lines"][number]; mine: boolea
     <li className={`grid max-w-[88%] ${mine ? "justify-self-end" : "justify-self-start"}`}>
       {name && <span className={`mb-1 px-4 text-sm text-soft ${mine ? "text-end" : ""}`}>{name}</span>}
       <button type="button" data-tone={mine ? "a" : undefined} {...useSay(line.fr)}
-        className={`card say items-start rounded-2xl! ${mine ? "rounded-br-sm!" : "rounded-bl-sm! border-hair! bg-paper!"}`}>
+        className={`card say items-start ${mine ? "" : "border-hair! bg-paper!"}`}>
         <span className="min-w-0 flex-1">
           <span lang="fr" translate="no" className="block text-lg leading-snug font-semibold">{typeset(line.fr)}<Sound>{line.sound}</Sound></span>
           <span className="mt-1 block leading-snug text-soft">{line.en}</span>
@@ -139,7 +139,7 @@ export function VoiceStatus() {
   return (
     <div role="status" className="pointer-events-none fixed inset-x-0 bottom-0 z-20">
       {failed && (
-        <p className="rise mx-auto mb-4 w-fit max-w-[calc(100%-2rem)] rounded-xl bg-ink px-5 py-3 text-canvas">
+        <p className="rise mx-auto mb-4 w-fit max-w-[calc(100%-2rem)] rounded-(--round) bg-ink px-5 py-3 text-canvas">
           That recording didn’t load. Check your connection and touch it again.
         </p>
       )}

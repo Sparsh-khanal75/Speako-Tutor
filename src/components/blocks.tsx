@@ -135,7 +135,7 @@ export function BlockView({ block }: { block: Block }) {
           <ol className="min-w-0 flex-1 divide-y divide-hair border-hair max-sm:border-t sm:border-l">
             {block.parts.map((w, i) => (
               <li key={w.fr}>
-                <Row word={w} before={<span className="grid size-7 shrink-0 place-items-center rounded-full bg-marigold leading-none font-semibold text-[#14213d]">{i + 1}</span>} />
+                <Row word={w} before={<span className="grid size-7 shrink-0 place-items-center rounded-full bg-marigold leading-none font-semibold text-dark">{i + 1}</span>} />
               </li>
             ))}
           </ol>
@@ -215,7 +215,7 @@ export function BlockView({ block }: { block: Block }) {
       );
     case "tip":
       return (
-        <div data-unit="sun" className="mt-6 flex gap-4 rounded-(--round-lg) bg-(--unit) p-5">
+        <div data-unit="sun" className="mt-6 flex gap-4 rounded-(--round) bg-(--unit) p-5">
           <svg aria-hidden viewBox="0 0 24 24" className="size-7 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M8.5 16.5a6.5 6.5 0 1 1 7 0V18h-7ZM10 21.5h4" fill="var(--marigold)" />
           </svg>

@@ -26,7 +26,7 @@ async function CallbackNote({ searchParams }: Pick<PageProps<"/login">, "searchP
   const { from } = await searchParams;
   if (typeof from !== "string" || !Object.hasOwn(notes, from)) return null;
   return (
-    <p role="status" className="mb-6 rounded-xl bg-panel px-4 py-3">
+    <p role="status" className="mb-6 rounded-(--round) bg-panel px-4 py-3">
       {notes[from]}
     </p>
   );

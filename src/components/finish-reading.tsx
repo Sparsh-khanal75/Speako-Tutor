@@ -11,7 +11,7 @@ type Props = { lessonId: string; questions: number; words: number; next?: { id: 
 export function FinishReading({ lessonId, questions, words, next }: Props) {
   const [finished, setFinished] = useState(false);
   return (
-    <section className="mt-20 rounded-(--round-lg) bg-(--unit) p-6 sm:p-8">
+    <section className="mt-20 rounded-(--round) bg-(--unit) p-6 sm:p-8">
       {finished ? <Finished lessonId={lessonId} words={words} next={next} /> : (
         <>
           <h2>Read it all?</h2>

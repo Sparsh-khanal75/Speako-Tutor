@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function CardsPage() {
   return (
     <>
-      <Header />
+      <Header over />
       <Suspense fallback={<Cards progress={NO_PROGRESS} log={NO_CARDS} signedIn={null} />}>
         <Mine />
       </Suspense>

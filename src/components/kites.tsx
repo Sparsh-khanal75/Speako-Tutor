@@ -62,6 +62,41 @@ export function KiteMark({ state = "open", className = "" }: { state?: "open" | 
   );
 }
 
+export type Flight = { colour: string; lessons: ("open" | "done" | "later")[] }[];
+
+/** The whole course in the air: one string for each unit, one kite for each lesson. */
+export function Flight({ units, className = "" }: { units: Flight; className?: string }) {
+  return (
+    <svg aria-hidden viewBox="-350 -392 700 392" className={`block h-auto w-full ${className}`}>
+      {units.map((u, i) => {
+        // Each string leans from the hand at 0,0 and bends a little with the wind.
+        const spots = u.lessons.map((_, j) => {
+          const lean = -69 + (138 / (units.length - 1)) * i + (j - 2) * 2;
+          const far = 108 + j * 20 + j * j * 7.5;
+          const a = (lean * Math.PI) / 180;
+          return { lean, x: Math.round(Math.sin(a) * far), y: Math.round(-Math.cos(a) * far), size: 0.5 + j * 0.21 };
+        });
+        return (
+          <g key={u.colour} data-unit={u.colour}>
+            <polyline points={["0,0", ...spots.map((s) => `${s.x},${s.y}`)].join(" ")} fill="none" stroke="var(--line)" strokeWidth="1" />
+            {spots.map((s, j) => {
+              const state = u.lessons[j];
+              return (
+                <g key={j} transform={`translate(${s.x} ${s.y}) rotate(${Math.round(s.lean)}) scale(${s.size})`}>
+                  <path d="M0-26 19-6 0 28-19-6Z" fill={state === "later" ? "var(--unit)" : "var(--deep)"} stroke="var(--deep)" strokeWidth="1.25" strokeLinejoin="round" />
+                  {state !== "later" && <path d="M0-26 19-6H-19Z" fill="var(--marigold)" />}
+                  {state === "later" && <path d="M0-26V28M-19-6Q0-16 19-6" fill="none" stroke="var(--deep)" strokeWidth="1" opacity=".6" />}
+                  {state === "open" && <path d="M0-35 27-6 0 39-27-6Z" fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinejoin="round" />}
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export function Chevron() {
   return (
     <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-soft" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

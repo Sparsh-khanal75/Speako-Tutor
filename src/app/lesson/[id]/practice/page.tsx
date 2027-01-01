@@ -14,5 +14,5 @@ export default async function PracticePage({ params }: PageProps<"/lesson/[id]/p
   const lesson = getLesson((await params).id);
   if (!lesson) notFound();
   const unit = units.find((u) => u.lessons.includes(lesson));
-  return <div data-unit={unit?.colour} className="flex flex-1 flex-col"><LessonPlayer lesson={lesson} /></div>;
+  return <div data-unit={unit?.colour} className="flex flex-1 flex-col"><LessonPlayer lesson={lesson} unit={unit?.colour} /></div>;
 }

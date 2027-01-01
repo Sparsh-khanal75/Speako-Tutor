@@ -84,7 +84,7 @@ export function LessonBar({ parts }: { parts: Part[] }) {
     <div ref={bar} className="sticky top-0 z-10 -mx-4 border-b border-hair bg-canvas px-4 py-1 sm:-mx-6 sm:px-6 lg:hidden">
       <div className="flex items-center justify-between gap-4">
         <button ref={button} type="button" aria-expanded={open} aria-controls="parts" onClick={() => setOpen(!open)}
-          className="-ml-2 flex min-h-12 items-center gap-2 rounded-xl px-2 font-semibold tabular-nums hover:bg-panel">
+          className="-ml-2 flex min-h-12 items-center gap-2 rounded-(--round) px-2 font-semibold tabular-nums hover:bg-panel">
           Part {here + 1} of {parts.length}
           <svg aria-hidden viewBox="0 0 24 24" className={`size-5 shrink-0 text-soft ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </button>

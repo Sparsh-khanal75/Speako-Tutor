@@ -37,7 +37,7 @@ export default function Home() {
       <main id="main" className="flex-1">
         <Hero first={lessons[0].id} />
 
-        <div className="wrap grid gap-x-16 gap-y-16 py-16 md:grid-cols-2 md:py-24">
+        <div className="wrap grid gap-x-16 gap-y-20 py-20 md:grid-cols-2 md:py-32">
           <section>
             <h2>Touch a line of this talk</h2>
             <p className="mt-3 text-lg text-pretty text-soft">The grey line shows how to say it.</p>
@@ -58,41 +58,43 @@ export default function Home() {
           </section>
         </div>
 
-        <section className="border-y border-hair bg-paper">
-          <div className="wrap py-16 md:py-24">
+        <section>
+          <div className="wrap pb-10 md:pb-14">
             <h2>One colour, one meaning</h2>
-            <p className="mt-3 max-w-xl text-lg text-pretty">The colours never change from the first lesson to the last, so you see the pattern before you read the rule.</p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {colours.map((c) => (
-                <li key={c.tone} data-tone={c.tone} className="rounded-2xl bg-(--tint) p-6">
-                  <p lang="fr" className="text-3xl leading-snug font-semibold whitespace-nowrap">{c.before}<span className="mark">{c.mark}</span>{c.after}</p>
-                  <p className="mt-3 text-(--word)">{c.name}</p>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-4 max-w-xl text-lg text-pretty">The colours never change from the first lesson to the last, so you see the pattern before you read the rule.</p>
           </div>
+          <ul className="grid sm:grid-cols-2">
+            {colours.map((c, i) => (
+              <li key={c.tone} data-tone={c.tone} className={`bg-(--tint) py-10 md:py-16 ${i % 2 ? "half-right" : "half-left"}`}>
+                <p lang="fr" className="text-[clamp(2.5rem,5.5vw,4.5rem)] leading-tight font-semibold tracking-tight whitespace-nowrap">{c.before}<span className="mark">{c.mark}</span>{c.after}</p>
+                <p className="mt-2 text-lg text-(--word)">{c.name}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section className="wrap py-16 md:py-24">
-          <h2>{lessons.length} lessons in {units.length} units</h2>
-          <ol className="frame mt-8 divide-y divide-hair">
+        <section className="pt-20 md:pt-32">
+          <div className="wrap flex flex-wrap items-end justify-between gap-x-8 gap-y-6 pb-10 md:pb-14">
+            <h2>{lessons.length} lessons in {units.length} units</h2>
+            <Link href={`/lesson/${lessons[0].id}`} className="btn text-lg">Read the first lesson</Link>
+          </div>
+          <ol>
             {units.map((u, i) => (
-              <li key={u.title} data-unit={u.colour}>
-                <Link href={`/lesson/${u.lessons[0].id}`} className="row items-center">
-                  <KiteMark className="h-12 w-10" />
-                  <span className="grid min-w-0 flex-1 items-baseline gap-x-8 md:grid-cols-[1fr_1.4fr]">
-                    <span className="text-xl leading-snug font-semibold">{i + 1}. {u.title}</span>
-                    <span className="leading-snug text-soft">{u.summary}</span>
+              <li key={u.title} data-unit={u.colour} className="bg-(--unit)">
+                <Link href={`/lesson/${u.lessons[0].id}`} className="group wrap flex items-center gap-5 py-6 -outline-offset-4! sm:gap-8 md:py-8">
+                  <KiteMark className="h-16 w-14" />
+                  <span className="grid min-w-0 flex-1 items-center gap-x-8 gap-y-1 md:grid-cols-2">
+                    <span className="text-2xl leading-tight font-semibold underline-offset-4 [font-stretch:112%] group-hover:underline md:text-3xl">{i + 1}. {u.title}</span>
+                    <span className="text-lg leading-snug text-pretty">{u.summary}</span>
                   </span>
                   <Chevron />
                 </Link>
               </li>
             ))}
           </ol>
-          <Link href={`/lesson/${lessons[0].id}`} className="btn mt-8 text-lg">Read the first lesson</Link>
         </section>
       </main>
-      <footer className="border-t border-hair">
+      <footer className="dusk bg-night">
         <div className="wrap py-8 text-soft">
           <p>
             The French voice is computer-made. It uses{" "}

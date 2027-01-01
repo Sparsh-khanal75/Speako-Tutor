@@ -11,8 +11,8 @@ export const metadata: Metadata = { title: "Lessons" };
 export default function LearnPage() {
   return (
     <>
-      <Header />
-      <main id="main" className="wrap flex-1 pt-10 pb-24 sm:pt-14">
+      <Header over />
+      <main id="main" className="flex-1">
         <Suspense fallback={<CourseMap saved={NO_PROGRESS} log={NO_CARDS} signedIn={null} />}>
           <Progress />
         </Suspense>
